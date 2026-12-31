@@ -4,292 +4,688 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our Honeymoon Planner</title>
+<title>Our Honeymoon Planner | Thailand & Maldives</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#faf8f2;color:#26332e;font:16px/1.5 Arial,sans-serif}
-header{background:linear-gradient(135deg,#173b35,#527664);color:white;text-align:center;padding:42px 18px}
-header small{text-transform:uppercase;letter-spacing:3px}
-h1{font:normal 42px Georgia,serif;margin:12px 0}
-header p{margin:0}
-main{max-width:850px;margin:auto;padding:20px 14px 50px}
-.intro,.window,.summary{background:white;border:1px solid #e5e5dc;border-radius:14px;padding:17px;margin:14px 0}
-button{border:0;border-radius:25px;padding:12px 17px;background:#31594d;color:white;font-weight:bold;margin:5px 5px 5px 0;cursor:pointer}
-button.secondary{background:#e8eee8;color:#18332e}
-#status,.note{font-size:13px;color:#68756e}
-.day{margin-top:30px}
-.day h2{font:normal 28px Georgia,serif;color:#18332e;margin-bottom:3px}
-.sub{font-size:13px;color:#68756e;border-bottom:1px solid #d8ded7;padding-bottom:9px}
-.window h3{margin:0;color:#18332e;font-size:17px}
-.time{color:#a47c3e;font-weight:bold;font-size:13px;margin:7px 0}
-.choice{display:flex;gap:11px;padding:11px 0;border-top:1px solid #eee}
-.choice input{width:20px;height:20px;accent-color:#31594d;margin-top:3px;flex-shrink:0}
-.choice label{flex:1;cursor:pointer}
-.choice strong{display:block}
-.choice small{display:block;color:#68756e;font-size:13px}
-.summary{background:#edf2ed}
-.summary h2{font:normal 25px Georgia,serif;margin:0}
-@media(max-width:500px){h1{font-size:34px}}
+:root {
+  --green:#24483d;
+  --green2:#365f50;
+  --cream:#f7f5ef;
+  --ink:#26332e;
+  --muted:#68756e;
+  --line:#e2e6df;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.5;
+}
+header {
+  background:var(--green);
+  color:white;
+  text-align:center;
+  padding:38px 18px 32px;
+}
+header .eyebrow {
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:11px;
+  opacity:.8;
+}
+header h1 {
+  font-family:Georgia,serif;
+  font-weight:normal;
+  font-size:clamp(30px,6vw,46px);
+  margin:10px 0 5px;
+}
+header p { margin:4px 0; opacity:.9; }
+main {
+  max-width:900px;
+  margin:auto;
+  padding:22px 16px 50px;
+}
+.intro {
+  text-align:center;
+  color:var(--muted);
+  margin:0 auto 20px;
+  max-width:650px;
+}
+.toolbar {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:16px;
+  margin:20px 0 25px;
+  box-shadow:0 2px 8px #00000008;
+}
+.toolbar-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.progress {
+  font-size:14px;
+  color:var(--muted);
+}
+.progress strong { color:var(--green); }
+.progress-track {
+  height:7px;
+  background:#e9eee9;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:10px;
+}
+.progress-fill {
+  height:100%;
+  width:0;
+  background:var(--green2);
+  transition:width .2s;
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:14px;
+}
+button {
+  border:0;
+  border-radius:8px;
+  padding:12px 16px;
+  min-height:44px;
+  background:var(--green);
+  color:white;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+}
+button.secondary {
+  background:#edf1ed;
+  color:var(--green);
+}
+button:active { transform:scale(.98); }
+.day {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px;
+  margin:18px 0;
+  box-shadow:0 2px 8px #00000006;
+}
+.day h2 {
+  font-family:Georgia,serif;
+  font-size:29px;
+  font-weight:normal;
+  color:var(--green);
+  margin:0;
+}
+.stay {
+  color:var(--muted);
+  font-size:13px;
+  margin:4px 0 15px;
+}
+.window {
+  border-top:1px solid var(--line);
+  padding:16px 0 3px;
+  margin-top:12px;
+}
+.window h3 {
+  font-size:17px;
+  margin:0 0 2px;
+  color:var(--ink);
+}
+.time {
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+.choice {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:13px 11px;
+  margin:6px 0;
+  border:1px solid #e9ece7;
+  border-radius:9px;
+  background:#fff;
+  cursor:pointer;
+  min-height:58px;
+}
+.choice:has(input:checked) {
+  background:#edf3ed;
+  border-color:#b8cbbd;
+}
+.choice input {
+  appearance:auto;
+  width:22px;
+  height:22px;
+  min-width:22px;
+  margin:2px 0 0;
+  accent-color:var(--green);
+}
+.choice strong {
+  display:block;
+  font-size:15px;
+  line-height:1.4;
+}
+.choice small {
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  margin-top:3px;
+}
+.summary {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:18px;
+  margin-top:25px;
+}
+.summary h2 {
+  font-family:Georgia,serif;
+  color:var(--green);
+  font-weight:normal;
+  margin:0 0 10px;
+}
+.summary-list {
+  color:var(--muted);
+  font-size:14px;
+}
+.summary-list p { margin:8px 0; }
+.note {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:22px;
+  text-align:center;
+}
+.share-area {
+  display:none;
+  margin-top:12px;
+}
+.share-area textarea {
+  width:100%;
+  min-height:90px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px;
+  font:13px Arial,sans-serif;
+}
+@media(max-width:500px) {
+  main { padding:14px 10px 40px; }
+  .day { padding:16px 13px; }
+  .day h2 { font-size:26px; }
+  .toolbar { padding:13px; }
+  button { flex:1; }
+}
 </style>
 </head>
 <body>
 
 <header>
-<small>January 22 – February 5, 2027</small>
-<h1>Our Honeymoon Planner</h1>
-<p>Thailand & the Maldives · Choose the experiences we love.</p>
+  <div class="eyebrow">January 22 – February 5, 2027</div>
+  <h1>Our Honeymoon</h1>
+  <p>Maldives · Bangkok · Chiang Mai · Krabi</p>
+  <p style="font-family:Georgia,serif;font-style:italic;margin-top:12px">
+    Greg & Mackenzie
+  </p>
 </header>
 
 <main>
-<div class="intro">
-<strong>How to use this planner</strong>
-<p>Check the boxes beside activities and restaurants you like. Your choices save automatically on your device. Use "Share My Picks" to send your selections to each other.</p>
-<button onclick="share()">Share My Picks</button>
-<button class="secondary" onclick="copyPicks()">Copy Picks as Text</button>
-<button class="secondary" onclick="clearPicks()">Clear My Picks</button>
-<p id="status">Selections save automatically on this device.</p>
-</div>
+  <p class="intro">
+    Let's plan the unforgettable parts of our honeymoon.
+    Check the activities and restaurants we'd like to do, then share
+    our picks with each other.
+  </p>
 
-<div id="planner"></div>
+  <div class="toolbar">
+    <div class="toolbar-top">
+      <div class="progress">
+        <strong id="count">0 selected</strong>
+        <span id="total"></span>
+      </div>
+      <div class="progress" id="savedStatus">Selections save automatically</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="actions">
+      <button onclick="sharePicks()">Share my picks</button>
+      <button class="secondary" onclick="copyPicks()">Copy my list</button>
+      <button class="secondary" onclick="clearPicks()">Clear picks</button>
+    </div>
+    <div class="share-area" id="shareArea">
+      <p class="progress">Copy this link and send it to each other:</p>
+      <textarea id="shareLink" readonly></textarea>
+      <div class="actions">
+        <button onclick="copyShareLink()">Copy link</button>
+      </div>
+    </div>
+  </div>
 
-<div class="summary">
-<h2>Our Saved Picks</h2>
-<ul id="selected"><li class="note">No selections yet.</li></ul>
-</div>
+  <div id="planner"></div>
+
+  <div class="summary">
+    <h2>Our Selected Activities</h2>
+    <div id="summaryList" class="summary-list">
+      Nothing selected yet. Start checking the options above!
+    </div>
+  </div>
+
+  <p class="note">
+    Travel times and distances are estimates. Confirm transportation,
+    tour schedules, and restaurant availability before heading out.
+  </p>
 </main>
 
-<footer class="note" style="text-align:center;padding:20px">
-Travel times are estimates. Confirm restaurant availability, tour times, transfers and reservations before travel.
-</footer>
-
 <script>
-const itinerary = [
+const trip = [
 {
-place:"Maldives",
-hotel:"January 22–25 · The Standard Maldives",
-windows:[
-["Friday, January 22 · Arrival Evening","After seaplane transfer and check-in"],
-["Kula buffet dinner","At the resort · easy first-night option"],
-["Guduguda dinner","At the resort · Maldivian-inspired dining"],
-["Todis Bar","At the resort · honeymoon drinks"],
-["Saturday, January 23 · Full Free Day","9 AM–12 PM · Morning"],
-["House-reef snorkeling","At the resort · explore the reef"],
-["Kayaking or paddleboarding","At the resort · active morning"],
-["Pool and beach time","12–5 PM · relax at the resort"],
-["Couples spa treatment","12–5 PM · resort spa"],
-["Onda overwater dinner","6:30–9 PM · romantic overwater dining"],
-["BBQ Shak beachfront dinner","6:30–9 PM · beachside dining"],
-["Sunday, January 24 · Full Free Day","Morning–early afternoon"],
-["Private sandbank excursion","Boat trip from resort · confirm duration and price"],
-["Resort relaxation","Afternoon · pool, beach or snorkeling"],
-["Sunset dolphin cruise","Afternoon–sunset · boat excursion"],
-["Private beach dinner","7–9 PM · ask resort about romantic setup"],
-["Kula or Guduguda","7–9 PM · resort dinner"]
-]
+ place:"Maldives",
+ stay:"The Standard Maldives · January 22–25",
+ blocks:[
+  ["Arrival evening","January 22 · After arrival",[
+   ["Kula buffet dinner","Convenient resort dining option."],
+   ["Guduguda dinner","Maldivian-inspired dining at the resort."],
+   ["Todis Bar","Drinks and a relaxed first night."]
+  ]],
+  ["Morning and afternoon","January 23 · Free day",[
+   ["House reef snorkeling","Explore the resort's house reef. Suggested window: 9 AM–12 PM."],
+   ["Kayaking or paddleboarding","Enjoy the lagoon at our own pace."],
+   ["Pool and beach day","Relax at the resort from around noon through the afternoon."],
+   ["Couples spa","A relaxing treatment together."]
+  ]],
+  ["Dinner","January 23 · 6:30–9 PM",[
+   ["Onda overwater dinner","Romantic overwater dining."],
+   ["BBQ Shak beachfront dinner","Beachfront dinner experience."]
+  ]],
+  ["Morning and afternoon","January 24 · Free day",[
+   ["Private sandbank excursion","A private trip to a beautiful sandbank. Morning or early afternoon."],
+   ["Resort relaxation","Pool, beach, and sunset time."],
+   ["Sunset dolphin cruise","Get out on the water for a sunset cruise."]
+  ]],
+  ["Dinner","January 24 · 7–9 PM",[
+   ["Private beach dinner","Special private honeymoon dinner."],
+   ["Kula or Guduguda","Resort restaurant alternative."]
+  ]]
+ ]
 },
 {
-place:"Bangkok",
-hotel:"January 25–28 · Rak Yim Siam Hotel, Sukhumvit 15",
-windows:[
-["Monday, January 25 · Arrival Evening","After 6:55 PM arrival"],
-["Terminal 21","Food and shopping · 5–10 min walk from hotel"],
-["amBar","Drinks · 5–10 min walk from hotel"],
-["Tuesday, January 26 · After Cycling Tour","Approx. 2–5 PM · return time to confirm"],
-["Benjakitti Forest Park","Green space · 10–15 min drive"],
-["Couples massage","Sukhumvit area · short taxi or walk depending on spa"],
-["Terminal 21","Shopping or snacks · 5–10 min walk"],
-["Above Eleven rooftop","6:30–9 PM · dinner and cocktails · about 10 min walk"],
-["Wednesday, January 27 · Before Evening Tour","9 AM–12:30 PM · historic district"],
-["Grand Palace","About 25–40 min drive from hotel"],
-["Wat Pho","Near Grand Palace · about 25–40 min drive"],
-["Wat Arun","Across river from Wat Pho · ferry crossing"],
-["Supanniga Eating Room – Tha Tien","12:30–2 PM · riverside Thai dining"],
-["sala rattanakosin","12:30–2 PM · riverside dining and Wat Arun views"],
-["Jim Thompson House","2–4:30 PM · about 15–20 min drive"],
-["Siam Paragon","2–4:30 PM · about 10–15 min drive"],
-["Scheduled food and tuk-tuk tour","5:30 PM pickup · already booked"]
-]
+ place:"Bangkok",
+ stay:"Rak Yim Siam Hotel · January 25–28 · Sukhumvit 15",
+ blocks:[
+  ["Arrival evening","January 25 · After 6:55 PM arrival",[
+   ["Terminal 21","Shopping and casual food. About 5–10 minutes on foot."],
+   ["amBar","Drinks and a relaxed first night. About 5–10 minutes on foot."]
+  ]],
+  ["Afternoon","January 26 · After cycling tour · Approx. 2–5 PM",[
+   ["Benjakitti Forest Park","Green space and elevated walking paths. About 10–15 minutes by car."],
+   ["Couples massage","Relax after the cycling tour."],
+   ["Terminal 21","Shopping, snacks, and exploring."]
+  ]],
+  ["Dinner and rooftop drinks","January 26 · 6:30–9 PM",[
+   ["Above Eleven rooftop","Rooftop dining and drinks. About 10 minutes on foot / 0.6 km."]
+  ]],
+  ["Morning sightseeing","January 27 · 9 AM–12:30 PM",[
+   ["Grand Palace","Historic royal complex. About 25–40 minutes by car."],
+   ["Wat Pho","Famous temple and reclining Buddha, near the Grand Palace."],
+   ["Wat Arun","Temple across the river; access by ferry."]
+  ]],
+  ["Lunch","January 27 · 12:30–2 PM",[
+   ["Supanniga Eating Room Tha Tien","Thai dining near the riverside temples."],
+   ["sala rattanakosin","Riverside dining with temple views."]
+  ]],
+  ["Afternoon","January 27 · 2–4:30 PM",[
+   ["Jim Thompson House","Cultural and historic house museum. About 15–20 minutes by car."],
+   ["Siam Paragon","Shopping, food, and exploring. About 10–15 minutes by car."]
+  ]],
+  ["Evening tour","January 27 · 5:30 PM confirmed pickup",[
+   ["Private Night Food & Tuk Tuk Adventure Tour","Scheduled private evening food and tuk-tuk tour."]
+  ]]
+ ]
 },
 {
-place:"Chiang Mai",
-hotel:"January 28–February 1 · Aksara Heritage",
-windows:[
-["Thursday, January 28 · Arrival and Spa","After 11:20 AM arrival · before 3 PM spa"],
-["Light lunch near hotel","Old City area · keep it relaxed"],
-["Short Old City walk","Tha Phae Gate 5 min walk; Wat Chedi Luang 9 min"],
-["Cheeva Spa couples package","3–5:30 PM · scheduled spa"],
-["Khaamra","6:30–9 PM · Northern Thai · 1.7 km / 5 min drive"],
-["Huen Muan Jai","6:30–9 PM · Northern Thai · short taxi ride"],
-["Friday, January 29 · After Elephant Sanctuary","Approx. 5–7 PM · return time estimate"],
-["Relax at hotel","Pool and downtime · on-site"],
-["Explore the Old City","Tha Phae Gate about 5 min walk"],
-["Huen Muan Jai","7–9 PM · Northern Thai · short taxi ride"],
-["Khaamra","7–9 PM · about 1.7 km / 5 min drive"],
-["Saturday, January 30 · ATV and Cooking Class","Approx. 2–4 PM"],
-["Transfer, refresh and snack","No extra outing recommended before 4 PM cooking class"],
-["Sunday, January 31 · After Zipline and Sticky Waterfall","Approx. 5–9 PM · evening estimate"],
-["Sunday Walking Street Market","Rachadamnoen Road by hotel · Sunday evening"],
-["Old City dinner","Stay close to hotel after active day"],
-["Mai Restaurant & Bar rooftop","Rooftop drinks · taxi ride"]
-]
+ place:"Chiang Mai",
+ stay:"Aksara Heritage · January 28–February 1 · Old City",
+ blocks:[
+  ["Arrival and lunch","January 28 · After 11:20 AM arrival",[
+   ["Light lunch near the hotel","Keep it easy before the scheduled spa."],
+   ["Tha Phae Gate","About 5 minutes on foot."],
+   ["Wat Chedi Luang","About 9 minutes on foot."]
+  ]],
+  ["Scheduled spa","January 28 · 3–5:30 PM",[
+   ["Cheeva Spa couples package","Scheduled couples spa experience."]
+  ]],
+  ["Dinner","January 28 · 6:30–9 PM",[
+   ["Khaamra","About 1.7 km / 5 minutes by car."],
+   ["Huen Muan Jai","Northern Thai dining; short taxi ride."]
+  ]],
+  ["Evening after elephant sanctuary","January 29 · Approx. 5–7 PM return",[
+   ["Relax at the hotel","Take a break after the day's excursion."],
+   ["Explore the Old City","Walk around the historic center."]
+  ]],
+  ["Dinner","January 29 · 7–9 PM",[
+   ["Huen Muan Jai","Northern Thai restaurant."],
+   ["Khaamra","Another dinner option."]
+  ]],
+  ["Afternoon and evening","January 30 · ATV return approx. 2 PM",[
+   ["Relax before cooking class","Keep the afternoon easy."],
+   ["Cooking class","Scheduled 4–8:30 PM. No additional outing planned."]
+  ]],
+  ["Evening after zipline and Sticky Waterfall","January 31 · Approx. 5 PM return",[
+   ["Sunday Walking Street Market","On Rachadamnoen Road near the hotel."],
+   ["Old City dinner","Explore nearby dinner options."],
+   ["Mai Restaurant & Bar rooftop","Rooftop drinks and dining."]
+  ]]
+ ]
 },
 {
-place:"Krabi",
-hotel:"February 1–5 · The Tubkaak Krabi Boutique Resort",
-windows:[
-["Monday, February 1 · Arrival","After 2:55 PM arrival"],
-["Beach and pool time","At resort · settle in"],
-["Honeymoon drink","At resort · sunset"],
-["The Arundina","7–9 PM · resort restaurant"],
-["Di Mare","7–9 PM · resort restaurant"],
-["Tubkaek Seafood","7–9 PM · about 350 m walk"],
-["Tuesday, February 2 · After Ao Thalane Kayaking","Approx. 6:30–9 PM · excursion planned 10 AM–6 PM"],
-["Dinner at the resort","The Arundina or Di Mare · on-site"],
-["See The Sea Restaurant","About 2.6 km / 5–6 min drive"],
-["Wednesday, February 3 · After Phi Phi Tour","Approx. 5–7 PM · return estimate"],
-["Pool, beach and sunset","At resort · relax after boat trip"],
-["BALIBAR On Sunset","7–9 PM · Klong Muang · short taxi ride"],
-["Dinner at resort","The Arundina or Di Mare · on-site"],
-["Thursday, February 4 · Full Free Day","8 AM–12:30 PM · choose one"],
-["Dragon Crest Mountain hike","Strenuous · trailhead 10–15 min drive · 7–10 km round trip"],
-["Private Hong Islands boat trip","Arrange private boat · confirm duration and pickup"],
-["Resort lunch and relaxation","12:30–3 PM · on-site"],
-["Baan Tha Ley Cafe","12:30–3 PM · Klong Muang · short taxi ride"],
-["Couples spa treatment","3–5:30 PM · nearby spa · confirm transfer"],
-["Pool and beach afternoon","3–5:30 PM · at resort"],
-["BALIBAR On Sunset","6:30–9 PM · Klong Muang · short taxi ride"],
-["See The Sea Restaurant","6:30–9 PM · 2.6 km / 5–6 min drive"],
-["The Arundina","6:30–9 PM · at resort"],
-["Friday, February 5 · Departure Day","Morning–noon · before 12 PM checkout"],
-["Breakfast and beach time","At resort · before checkout"],
-["Luggage storage and resort facilities","After checkout · ask about shower and pool access"],
-["Flight departure","5:20 PM · confirm airport transfer pickup time"]
-]
+ place:"Krabi",
+ stay:"The Tubkaak Krabi Boutique Resort · February 1–5",
+ blocks:[
+  ["Arrival afternoon","February 1 · After 2:55 PM arrival",[
+   ["Beach and pool time","Settle in and enjoy the resort."],
+   ["Honeymoon drink on the beach","Resort honeymoon benefit at sunset or before dinner."]
+  ]],
+  ["Dinner","February 1 · 7–9 PM",[
+   ["The Arundina","Resort dining."],
+   ["Di Mare","On-site dining option."],
+   ["Tubkaek Seafood","Approximately 350 metres on foot."]
+  ]],
+  ["After kayaking excursion","February 2 · Ao Thalane return approx. 10 AM–6 PM",[
+   ["Resort dinner","Relax after the kayaking excursion."],
+   ["See The Sea Restaurant","About 2.6 km / 5–6 minutes by car."]
+  ]],
+  ["Sunset","February 3 · After Phi Phi tour · Approx. 5–7 PM",[
+   ["Pool and beach relaxation","Enjoy the resort and sunset."],
+   ["Honeymoon drink","Take advantage of the resort honeymoon benefit."]
+  ]],
+  ["Dinner","February 3 · 7–9 PM",[
+   ["BALIBAR On Sunset","Klong Muang area; short taxi ride."],
+   ["Resort dinner","Stay in and enjoy the hotel."]
+  ]],
+  ["Morning adventure","February 4 · 8 AM–12:30 PM",[
+   ["Dragon Crest Mountain hike","Strenuous hike; approximately 7–10 km round trip. About 10–15 minutes by car to the trail area."],
+   ["Private Hong Islands boat trip","Private island and beach excursion."]
+  ]],
+  ["Lunch","February 4 · 12:30–3 PM",[
+   ["Resort lunch","Relax and eat at the hotel."],
+   ["Baan Tha Ley Cafe","Klong Muang area; short taxi ride."]
+  ]],
+  ["Afternoon","February 4 · 3–5:30 PM",[
+   ["Couples spa","Relaxing treatment together."],
+   ["Pool and beach time","Enjoy the resort for the afternoon."]
+  ]],
+  ["Final honeymoon dinner","February 4 · 6:30–9 PM",[
+   ["BALIBAR On Sunset","Sunset atmosphere and dinner."],
+   ["See The Sea Restaurant","Nearby dining option."],
+   ["The Arundina","Resort restaurant."]
+  ]],
+  ["Departure day","February 5 · Flight at 5:20 PM",[
+   ["Morning beach and breakfast","Enjoy the final morning."],
+   ["Luggage storage and resort facilities","Checkout is at noon; ask the resort about facilities before departure."],
+   ["Airport transfer","Confirm pickup time with the transfer provider."]
+  ]]
+ ]
 }
 ];
 
-const planner=document.getElementById("planner");
-let counter=0;
+const planner = document.getElementById("planner");
+const STORAGE_KEY = "honeymoonPlannerSelectionsV2";
+let selections = {};
 
-function addChoice(container,name,detail){
- const id="choice"+(++counter);
- const div=document.createElement("div");
- div.className="choice";
- const input=document.createElement("input");
- input.type="checkbox";input.id=id;
- input.dataset.name=name;input.dataset.detail=detail;
- const label=document.createElement("label");
- label.htmlFor=id;
- const strong=document.createElement("strong");
- strong.textContent=name;
- const small=document.createElement("small");
- small.textContent=detail;
- label.append(strong,small);
- div.append(input,label);
- container.appendChild(div);
- input.addEventListener("change",render);
-}
-
-itinerary.forEach(day=>{
- const section=document.createElement("section");
- section.className="day";
- const heading=document.createElement("h2");
- heading.textContent=day.place;
- const sub=document.createElement("div");
- sub.className="sub";
- sub.textContent=day.hotel;
- section.append(heading,sub);
- let current=null;
- day.windows.forEach(item=>{
-  if(item.length===2){
-   current=document.createElement("div");
-   current.className="window";
-   const h=document.createElement("h3");
-   h.textContent=item[0];
-   const time=document.createElement("div");
-   time.className="time";
-   time.textContent=item[1];
-   current.append(h,time);
-   section.appendChild(current);
-  }else if(current){
-   addChoice(current,item[0],item[1]);
+function loadSelections() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) selections = JSON.parse(saved);
+  } catch(e) {
+    document.getElementById("savedStatus").textContent =
+      "Saving unavailable in this browser";
   }
- });
- planner.appendChild(section);
-});
 
-const boxes=()=>[...document.querySelectorAll('input[type="checkbox"]')];
+  const hash = window.location.hash;
+  if (hash.startsWith("#picks=")) {
+    try {
+      const shared = JSON.parse(decodeURIComponent(hash.slice(7)));
+      if (shared && typeof shared === "object") {
+        selections = shared;
+        saveSelections();
+        history.replaceState(null,"",window.location.pathname);
+      }
+    } catch(e) {}
+  }
+}
 
-function render(){
- const picks=boxes().filter(b=>b.checked);
- const list=document.getElementById("selected");
- list.innerHTML="";
- if(!picks.length){
-  const li=document.createElement("li");
-  li.className="note";li.textContent="No selections yet.";
-  list.appendChild(li);
- }else{
-  picks.forEach(b=>{
-   const li=document.createElement("li");
-   li.textContent=b.dataset.name+" — "+b.dataset.detail;
-   list.appendChild(li);
+function saveSelections() {
+  try {
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(selections));
+    document.getElementById("savedStatus").textContent =
+      "Saved on this device";
+  } catch(e) {
+    document.getElementById("savedStatus").textContent =
+      "Could not save automatically";
+  }
+}
+
+function makeKey(day,block,choice) {
+  return [day,block,choice].join("|");
+}
+
+function addChoice(parent,day,block,choice,detail) {
+  const key = makeKey(day,block,choice);
+  const label = document.createElement("label");
+  label.className = "choice";
+
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.checked = !!selections[key];
+
+  input.addEventListener("change",() => {
+    if (input.checked) selections[key] = true;
+    else delete selections[key];
+    saveSelections();
+    updateSummary();
   });
- }
- localStorage.setItem("honeymoonPicks",JSON.stringify(
-  picks.map(b=>({name:b.dataset.name,detail:b.dataset.detail}))
- ));
+
+  const content = document.createElement("span");
+  const strong = document.createElement("strong");
+  strong.textContent = choice;
+  const small = document.createElement("small");
+  small.textContent = detail;
+
+  content.append(strong,small);
+  label.append(input,content);
+  parent.appendChild(label);
 }
 
-function applyPicks(picks){
- const selected=new Set(picks.map(p=>p.name+"|"+p.detail));
- boxes().forEach(b=>{
-  b.checked=selected.has(b.dataset.name+"|"+b.dataset.detail);
- });
- render();
+function render() {
+  planner.innerHTML = "";
+
+  trip.forEach((day,dayIndex) => {
+    const section = document.createElement("section");
+    section.className = "day";
+
+    const heading = document.createElement("h2");
+    heading.textContent = day.place;
+
+    const stay = document.createElement("div");
+    stay.className = "stay";
+    stay.textContent = day.stay;
+
+    section.append(heading,stay);
+
+    day.blocks.forEach((block,blockIndex) => {
+      const windowBox = document.createElement("div");
+      windowBox.className = "window";
+
+      const h = document.createElement("h3");
+      h.textContent = block[0];
+
+      const time = document.createElement("div");
+      time.className = "time";
+      time.textContent = block[1];
+
+      windowBox.append(h,time);
+
+      block[2].forEach(option => {
+        addChoice(windowBox,day.place,block[0],option[0],option[1]);
+      });
+
+      section.appendChild(windowBox);
+    });
+
+    planner.appendChild(section);
+  });
+
+  updateSummary();
 }
 
-function load(){
- let picks=[];
- try{picks=JSON.parse(localStorage.getItem("honeymoonPicks")||"[]")}catch(e){}
- const shared=new URLSearchParams(location.hash.slice(1)).get("p");
- if(shared){
-  try{picks=JSON.parse(decodeURIComponent(escape(atob(shared))))}catch(e){}
-  document.getElementById("status").textContent="Shared selections loaded. Add your own picks and share them back.";
- }
- applyPicks(picks);
+function getSelected() {
+  const result = [];
+  trip.forEach(day => {
+    day.blocks.forEach(block => {
+      block[2].forEach(option => {
+        const key = makeKey(day.place,block[0],option[0]);
+        if (selections[key]) {
+          result.push({
+            place:day.place,
+            window:block[0],
+            choice:option[0]
+          });
+        }
+      });
+    });
+  });
+  return result;
 }
 
-function share(){
- const picks=boxes().filter(b=>b.checked).map(b=>({
-  name:b.dataset.name,detail:b.dataset.detail
- }));
- const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(picks))));
- const url=location.href.split("#")[0]+"#p="+encoded;
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(url).then(()=>{
-   document.getElementById("status").textContent="Share link copied! Send it to Mackenzie.";
-  }).catch(()=>prompt("Copy this share link:",url));
- }else prompt("Copy this share link:",url);
+function updateSummary() {
+  const selected = getSelected();
+  const count = selected.length;
+  const all = trip.reduce((sum,day) =>
+    sum + day.blocks.reduce((n,block) => n + block[2].length,0),0);
+
+  document.getElementById("count").textContent =
+    count + " selected";
+  document.getElementById("total").textContent =
+    " / " + all + " options";
+  document.getElementById("progressFill").style.width =
+    (count / all * 100) + "%";
+
+  const summary = document.getElementById("summaryList");
+  summary.innerHTML = "";
+
+  if (!count) {
+    summary.textContent =
+      "Nothing selected yet. Start checking the options above!";
+    return;
+  }
+
+  const grouped = {};
+  selected.forEach(item => {
+    if (!grouped[item.place]) grouped[item.place] = [];
+    grouped[item.place].push(item);
+  });
+
+  Object.keys(grouped).forEach(place => {
+    const title = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = place;
+    title.appendChild(strong);
+    summary.appendChild(title);
+
+    grouped[place].forEach(item => {
+      const p = document.createElement("p");
+      p.textContent = "• " + item.choice + " — " + item.window;
+      summary.appendChild(p);
+    });
+  });
 }
 
-function copyPicks(){
- const picks=boxes().filter(b=>b.checked);
- const text=picks.map(b=>"• "+b.dataset.name+" — "+b.dataset.detail).join("\n")||"No picks selected.";
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(text).then(()=>{
-   document.getElementById("status").textContent="Your picks were copied.";
-  }).catch(()=>prompt("Copy your picks:",text));
- }else prompt("Copy your picks:",text);
+function selectionText() {
+  const selected = getSelected();
+  if (!selected.length) return "No honeymoon options selected yet.";
+
+  let text = "Our Honeymoon Picks\n\n";
+  let lastPlace = "";
+
+  selected.forEach(item => {
+    if (item.place !== lastPlace) {
+      text += "\n" + item.place + "\n";
+      lastPlace = item.place;
+    }
+    text += "• " + item.choice + " (" + item.window + ")\n";
+  });
+
+  return text;
 }
 
-function clearPicks(){
- boxes().forEach(b=>b.checked=false);
- history.replaceState(null,"",location.pathname);
- render();
- document.getElementById("status").textContent="Selections cleared on this device.";
+async function copyPicks() {
+  const text = selectionText();
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Your selected list has been copied.");
+  } catch(e) {
+    showTextFallback(text);
+  }
 }
 
-load();
+function showTextFallback(text) {
+  document.getElementById("shareArea").style.display = "block";
+  const box = document.getElementById("shareLink");
+  box.value = text;
+  box.focus();
+  box.select();
+  alert("Select and copy the text shown below the buttons.");
+}
+
+async function sharePicks() {
+  const url = new URL(window.location.href);
+  url.hash = "picks=" + encodeURIComponent(JSON.stringify(selections));
+  const shareUrl = url.toString();
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title:"Our Honeymoon Picks",
+        text:"Here are my honeymoon activity and restaurant picks!",
+        url:shareUrl
+      });
+      return;
+    } catch(e) {
+      if (e.name === "AbortError") return;
+    }
+  }
+
+  document.getElementById("shareArea").style.display = "block";
+  document.getElementById("shareLink").value = shareUrl;
+  copyShareLink();
+}
+
+async function copyShareLink() {
+  const box = document.getElementById("shareLink");
+  box.focus();
+  box.select();
+  try {
+    await navigator.clipboard.writeText(box.value);
+    alert("Share link copied. Send it to Mackenzie!");
+  } catch(e) {
+    alert("The link is selected. Use Copy to copy it.");
+  }
+}
+
+function clearPicks() {
+  if (!confirm("Clear all selections on this device?")) return;
+  selections = {};
+  saveSelections();
+  render();
+}
+
+loadSelections();
+render();
 </script>
 </body>
 </html>
