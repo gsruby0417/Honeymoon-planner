@@ -4,222 +4,86 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our Honeymoon Planner | Thailand & Maldives</title>
+<title>Our Honeymoon | Planning Together</title>
 <style>
 :root {
   --green:#24483d;
-  --green2:#365f50;
+  --sage:#eaf0e9;
   --cream:#f7f5ef;
-  --ink:#26332e;
-  --muted:#68756e;
-  --line:#e2e6df;
+  --ink:#29352f;
+  --muted:#738078;
+  --line:#e3e7e0;
+  --gold:#b18b51;
 }
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--cream);
-  color:var(--ink);
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.5;
-}
-header {
-  background:var(--green);
-  color:white;
-  text-align:center;
-  padding:38px 18px 32px;
-}
-header .eyebrow {
-  text-transform:uppercase;
-  letter-spacing:3px;
-  font-size:11px;
-  opacity:.8;
-}
-header h1 {
-  font-family:Georgia,serif;
-  font-weight:normal;
-  font-size:clamp(30px,6vw,46px);
-  margin:10px 0 5px;
-}
-header p { margin:4px 0; opacity:.9; }
-main {
-  max-width:900px;
-  margin:auto;
-  padding:22px 16px 50px;
-}
-.intro {
-  text-align:center;
-  color:var(--muted);
-  margin:0 auto 20px;
-  max-width:650px;
-}
-.toolbar {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:16px;
-  margin:20px 0 25px;
-  box-shadow:0 2px 8px #00000008;
-}
-.toolbar-top {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-}
-.progress {
-  font-size:14px;
-  color:var(--muted);
-}
-.progress strong { color:var(--green); }
-.progress-track {
-  height:7px;
-  background:#e9eee9;
-  border-radius:20px;
-  overflow:hidden;
-  margin-top:10px;
-}
-.progress-fill {
-  height:100%;
-  width:0;
-  background:var(--green2);
-  transition:width .2s;
-}
-.actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:14px;
-}
-button {
-  border:0;
-  border-radius:8px;
-  padding:12px 16px;
-  min-height:44px;
-  background:var(--green);
-  color:white;
-  font-weight:bold;
-  font-size:14px;
-  cursor:pointer;
-}
-button.secondary {
-  background:#edf1ed;
-  color:var(--green);
-}
-button:active { transform:scale(.98); }
-.day {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:20px;
-  margin:18px 0;
-  box-shadow:0 2px 8px #00000006;
-}
-.day h2 {
-  font-family:Georgia,serif;
-  font-size:29px;
-  font-weight:normal;
-  color:var(--green);
-  margin:0;
-}
-.stay {
-  color:var(--muted);
-  font-size:13px;
-  margin:4px 0 15px;
-}
-.window {
-  border-top:1px solid var(--line);
-  padding:16px 0 3px;
-  margin-top:12px;
-}
-.window h3 {
-  font-size:17px;
-  margin:0 0 2px;
-  color:var(--ink);
-}
-.time {
-  font-size:12px;
-  color:var(--muted);
-  margin-bottom:10px;
-}
-.choice {
-  display:flex;
-  gap:12px;
-  align-items:flex-start;
-  padding:13px 11px;
-  margin:6px 0;
-  border:1px solid #e9ece7;
-  border-radius:9px;
-  background:#fff;
-  cursor:pointer;
-  min-height:58px;
-}
-.choice:has(input:checked) {
-  background:#edf3ed;
-  border-color:#b8cbbd;
-}
-.choice input {
-  appearance:auto;
-  width:22px;
-  height:22px;
-  min-width:22px;
-  margin:2px 0 0;
-  accent-color:var(--green);
-}
-.choice strong {
-  display:block;
-  font-size:15px;
-  line-height:1.4;
-}
-.choice small {
-  display:block;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.5;
-  margin-top:3px;
-}
-.summary {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:18px;
-  margin-top:25px;
-}
-.summary h2 {
-  font-family:Georgia,serif;
-  color:var(--green);
-  font-weight:normal;
-  margin:0 0 10px;
-}
-.summary-list {
-  color:var(--muted);
-  font-size:14px;
-}
-.summary-list p { margin:8px 0; }
-.note {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:22px;
-  text-align:center;
-}
-.share-area {
-  display:none;
-  margin-top:12px;
-}
-.share-area textarea {
-  width:100%;
-  min-height:90px;
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:10px;
-  font:13px Arial,sans-serif;
-}
-@media(max-width:500px) {
-  main { padding:14px 10px 40px; }
-  .day { padding:16px 13px; }
-  .day h2 { font-size:26px; }
-  .toolbar { padding:13px; }
-  button { flex:1; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:Arial,sans-serif;line-height:1.5}
+header{background:var(--green);color:white;padding:30px 18px 24px;text-align:center}
+header .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.8}
+header h1{font:normal 38px Georgia,serif;margin:8px 0}
+header p{margin:3px 0;font-size:14px;opacity:.9}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  padding:12px;background:#fff;border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:5}
+nav button{border:0;background:transparent;color:var(--green);
+  padding:10px 13px;border-radius:8px;font-weight:bold;cursor:pointer}
+nav button.active{background:var(--green);color:white}
+main{max-width:1000px;margin:auto;padding:20px 15px 50px}
+.page{display:none}
+.page.active{display:block}
+h2{font:normal 29px Georgia,serif;color:var(--green);margin:0 0 5px}
+h3{font-size:17px;margin:0}
+.sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;
+  padding:18px;margin:14px 0}
+.hero{width:100%;height:230px;object-fit:cover;border-radius:12px}
+.welcome{font:normal 25px Georgia,serif;color:var(--green)}
+button{cursor:pointer}
+.primary{background:var(--green);color:white;border:0;border-radius:8px;
+  padding:12px 17px;font-weight:bold;min-height:44px}
+.secondary{background:var(--sage);color:var(--green);border:0;
+  border-radius:8px;padding:11px 15px;font-weight:bold;min-height:44px}
+select{padding:11px;border:1px solid var(--line);border-radius:8px;
+  background:white;font-size:15px}
+.row{display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:13px;
+  overflow:hidden}
+.card img{width:100%;height:155px;object-fit:cover;display:block}
+.cardbody{padding:13px}
+.cardbody p{font-size:13px;color:var(--muted);margin:6px 0}
+.cardbody .meta{font-size:12px;color:var(--green);font-weight:bold}
+.pick{display:flex;align-items:center;gap:9px;margin-top:12px;
+  padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+.pick input{width:22px;height:22px;accent-color:var(--green)}
+.day{margin:20px 0}
+.dayhead{background:var(--green);color:white;border-radius:12px 12px 0 0;
+  padding:15px 17px}
+.dayhead h3{font:normal 23px Georgia,serif}
+.dayhead p{margin:3px 0 0;font-size:12px;opacity:.85}
+.timeline{background:white;border:1px solid var(--line);
+  border-radius:0 0 12px 12px;padding:15px}
+.block{border-left:3px solid #d8e2d8;padding:0 0 20px 15px;margin-left:5px}
+.block:last-child{padding-bottom:0}
+.blocktitle{font-weight:bold;font-size:16px}
+.blocktime{font-size:12px;color:var(--muted);margin:2px 0 11px}
+.tag{display:inline-block;background:var(--sage);color:var(--green);
+  font-size:11px;padding:4px 8px;border-radius:20px;margin-bottom:8px}
+.note{font-size:12px;color:var(--muted)}
+.status{font-size:12px;font-weight:bold;color:var(--green)}
+.match{border-left:4px solid #43835e}
+.greg{border-left:4px solid #527baf}
+.mack{border-left:4px solid #b18b51}
+.bar{height:9px;background:#e8ece7;border-radius:20px;overflow:hidden}
+.bar span{display:block;height:100%;background:#43835e}
+.empty{text-align:center;padding:35px 15px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:650px){
+  .grid{grid-template-columns:1fr}
+  header h1{font-size:32px}
+  main{padding:15px 11px 40px}
+  .hero{height:190px}
 }
 </style>
 </head>
@@ -229,463 +93,542 @@ button:active { transform:scale(.98); }
   <div class="eyebrow">January 22 – February 5, 2027</div>
   <h1>Our Honeymoon</h1>
   <p>Maldives · Bangkok · Chiang Mai · Krabi</p>
-  <p style="font-family:Georgia,serif;font-style:italic;margin-top:12px">
+  <p style="font-family:Georgia,serif;font-style:italic;margin-top:9px">
     Greg & Mackenzie
   </p>
 </header>
 
+<nav>
+  <button class="active" onclick="showPage('home',this)">Overview</button>
+  <button onclick="showPage('choose',this)">Our Choices</button>
+  <button onclick="showPage('compare',this)">Compare</button>
+  <button onclick="showPage('final',this)">Final Itinerary</button>
+</nav>
+
 <main>
-  <p class="intro">
-    Let's plan the unforgettable parts of our honeymoon.
-    Check the activities and restaurants we'd like to do, then share
-    our picks with each other.
-  </p>
 
-  <div class="toolbar">
-    <div class="toolbar-top">
-      <div class="progress">
-        <strong id="count">0 selected</strong>
-        <span id="total"></span>
+<section id="home" class="page active">
+  <img class="hero"
+  src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1200"
+  alt="Tropical island and turquoise water">
+
+  <div class="panel">
+    <div class="welcome">Let's plan our honeymoon.</div>
+    <p class="sub">Choose experiences independently, submit your favorites,
+    and see where we agree.</p>
+    <div class="grid">
+      <div class="panel">
+        <div class="meta">01 · EXPLORE</div>
+        <h3>Our itinerary</h3>
+        <p class="note">See each day, scheduled activity, free-time window,
+        and suggested experiences.</p>
       </div>
-      <div class="progress" id="savedStatus">Selections save automatically</div>
+      <div class="panel">
+        <div class="meta">02 · SELECT</div>
+        <h3>Our choices</h3>
+        <p class="note">Greg and Mackenzie make separate selections.</p>
+      </div>
+      <div class="panel">
+        <div class="meta">03 · COMPARE</div>
+        <h3>Our matches</h3>
+        <p class="note">See shared favorites and individual preferences.</p>
+      </div>
+      <div class="panel">
+        <div class="meta">04 · PLAN</div>
+        <h3>Final itinerary</h3>
+        <p class="note">Bring the agreed activities together into one plan.</p>
+      </div>
     </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-    <div class="actions">
-      <button onclick="sharePicks()">Share my picks</button>
-      <button class="secondary" onclick="copyPicks()">Copy my list</button>
-      <button class="secondary" onclick="clearPicks()">Clear picks</button>
-    </div>
-    <div class="share-area" id="shareArea">
-      <p class="progress">Copy this link and send it to each other:</p>
-      <textarea id="shareLink" readonly></textarea>
-      <div class="actions">
-        <button onclick="copyShareLink()">Copy link</button>
+    <button class="primary" onclick="showPage('choose')">Start choosing</button>
+  </div>
+
+  <div class="panel">
+    <h2>Our destinations</h2>
+    <p class="sub">Four stops · 14 nights · January 22–February 5</p>
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=700" alt="Maldives island scenery">
+        <div class="cardbody"><h3>Maldives</h3><p>The Standard Maldives · Jan 22–25</p></div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=700" alt="Bangkok city">
+        <div class="cardbody"><h3>Bangkok</h3><p>Rak Yim Siam Hotel · Jan 25–28</p></div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1512553353614-82a7370096dc?w=700" alt="Chiang Mai temple scenery">
+        <div class="cardbody"><h3>Chiang Mai</h3><p>Aksara Heritage · Jan 28–Feb 1</p></div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=700" alt="Tropical sea">
+        <div class="cardbody"><h3>Krabi</h3><p>The Tubkaak · Feb 1–5</p></div>
       </div>
     </div>
   </div>
+</section>
 
-  <div id="planner"></div>
+<section id="choose" class="page">
+  <h2>Our Choices</h2>
+  <p class="sub">Select a person, explore the options, and submit their choices.</p>
 
-  <div class="summary">
-    <h2>Our Selected Activities</h2>
-    <div id="summaryList" class="summary-list">
-      Nothing selected yet. Start checking the options above!
+  <div class="panel">
+    <div class="row">
+      <div>
+        <div class="meta">CURRENT PLANNER</div>
+        <h3 id="currentName">Greg</h3>
+      </div>
+      <select id="person" onchange="switchPerson()">
+        <option value="Greg">Greg</option>
+        <option value="Mackenzie">Mackenzie</option>
+      </select>
     </div>
+    <p class="note" id="submissionStatus">Not submitted yet.</p>
+    <div class="bar"><span id="selectionBar" style="width:0%"></span></div>
+    <p class="note" id="selectionCount">0 options selected</p>
   </div>
 
-  <p class="note">
-    Travel times and distances are estimates. Confirm transportation,
-    tour schedules, and restaurant availability before heading out.
-  </p>
+  <div id="itinerary"></div>
+
+  <div class="panel">
+    <div class="row">
+      <div>
+        <h3>Ready to submit?</h3>
+        <p class="note">You can come back and change your choices later.</p>
+      </div>
+      <button class="primary" onclick="submitChoices()">Submit choices</button>
+    </div>
+  </div>
+</section>
+
+<section id="compare" class="page">
+  <h2>Compare Our Choices</h2>
+  <p class="sub">See which activities and restaurants you both want to experience.</p>
+
+  <div id="compareContent"></div>
+</section>
+
+<section id="final" class="page">
+  <h2>Our Final Itinerary</h2>
+  <p class="sub">Your shared selections, organized by destination and day.</p>
+  <div id="finalContent"></div>
+</section>
+
+<footer>
+  Our Honeymoon · January 2027
+  <br>Travel times are estimates and should be verified before travel.
+</footer>
 </main>
 
 <script>
-const trip = [
+const photo = {
+  maldives:"https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=900",
+  snorkeling:"https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=900",
+  spa:"https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=900",
+  beach:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=900",
+  bangkok:"https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=900",
+  temple:"https://images.unsplash.com/photo-1563492065599-3520f775eeed?w=900",
+  park:"https://images.unsplash.com/photo-1519331379826-f10be5486c6f?w=900",
+  rooftop:"https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=900",
+  chiangmai:"https://images.unsplash.com/photo-1512553353614-82a7370096dc?w=900",
+  food:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900",
+  krabi:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=900",
+  islands:"https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=900",
+  mountain:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900",
+  market:"https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=900"
+};
+
+/*
+  This is the local demonstration itinerary.
+  Each option has a unique ID used for matching.
+  Photo fields are illustrative destination/experience imagery,
+  not verified photographs of every named business.
+*/
+const days = [
 {
- place:"Maldives",
- stay:"The Standard Maldives · January 22–25",
+ place:"Maldives",date:"January 22–25",hotel:"The Standard Maldives",
  blocks:[
-  ["Arrival evening","January 22 · After arrival",[
-   ["Kula buffet dinner","Convenient resort dining option."],
-   ["Guduguda dinner","Maldivian-inspired dining at the resort."],
-   ["Todis Bar","Drinks and a relaxed first night."]
-  ]],
-  ["Morning and afternoon","January 23 · Free day",[
-   ["House reef snorkeling","Explore the resort's house reef. Suggested window: 9 AM–12 PM."],
-   ["Kayaking or paddleboarding","Enjoy the lagoon at our own pace."],
-   ["Pool and beach day","Relax at the resort from around noon through the afternoon."],
-   ["Couples spa","A relaxing treatment together."]
-  ]],
-  ["Dinner","January 23 · 6:30–9 PM",[
-   ["Onda overwater dinner","Romantic overwater dining."],
-   ["BBQ Shak beachfront dinner","Beachfront dinner experience."]
-  ]],
-  ["Morning and afternoon","January 24 · Free day",[
-   ["Private sandbank excursion","A private trip to a beautiful sandbank. Morning or early afternoon."],
-   ["Resort relaxation","Pool, beach, and sunset time."],
-   ["Sunset dolphin cruise","Get out on the water for a sunset cruise."]
-  ]],
-  ["Dinner","January 24 · 7–9 PM",[
-   ["Private beach dinner","Special private honeymoon dinner."],
-   ["Kula or Guduguda","Resort restaurant alternative."]
-  ]]
+  {title:"Arrival evening",time:"Jan 22 · After resort arrival",
+   timing:"After arrival and check-in",
+   options:[
+    ["m-kula","Kula buffet dinner","International buffet dining at the resort. Easy first-night option.","maldives","On resort"],
+    ["m-gud","Guduguda","Traditional Maldivian food, local seafood and coconut-based dishes.","food","On resort"],
+    ["m-todis","Todis Bar","Cocktails and relaxed poolside atmosphere.","maldives","On resort"]
+   ]},
+  {title:"Morning activities",time:"Jan 23 · 9 AM–12 PM",
+   timing:"Free time before lunch",
+   options:[
+    ["m-reef","House reef snorkeling","Explore the resort's marine life and coral reef. Equipment and conditions to confirm with the resort.","snorkeling","On resort"],
+    ["m-kayak","Kayaking or paddleboarding","Get out on the lagoon and explore the water at your own pace.","beach","On resort"]
+   ]},
+  {title:"Afternoon relaxation",time:"Jan 23 · 12–5 PM",
+   timing:"After morning water activities; before dinner",
+   options:[
+    ["m-pool","Pool and beach afternoon","Relax at the resort, enjoy the lagoon and make the most of the island.","maldives","On resort"],
+    ["m-spa","Couples spa","Book a treatment together at the resort spa.","spa","On resort"]
+   ]},
+  {title:"Dinner",time:"Jan 23 · 6:30–9 PM",
+   timing:"Evening after the afternoon relaxation window",
+   options:[
+    ["m-onda","Onda","Mediterranean dining and ocean views. A good sunset dinner choice.","food","On resort"],
+    ["m-bbq","BBQ Shak","Casual grilled seafood and meats in a beachfront setting.","beach","On resort"]
+   ]},
+  {title:"Island excursion",time:"Jan 24 · Morning or early afternoon",
+   timing:"Main daytime activity; leave the later afternoon open",
+   options:[
+    ["m-sand","Private sandbank excursion","A private boat trip to a remote sandbank for swimming, photos and time together.","islands","Boat excursion"],
+    ["m-dolphin","Sunset dolphin cruise","Boat outing timed around sunset. Confirm departure and return with the resort.","beach","Boat excursion"]
+   ]},
+  {title:"Final Maldives dinner",time:"Jan 24 · 7–9 PM",
+   timing:"Evening after the island excursion",
+   options:[
+    ["m-private","Private beach dinner","A special private dining experience for the honeymoon.","beach","On resort"],
+    ["m-gud2","Guduguda or Onda","Choose a resort restaurant for a more relaxed evening.","food","On resort"]
+   ]}
  ]
 },
 {
- place:"Bangkok",
- stay:"Rak Yim Siam Hotel · January 25–28 · Sukhumvit 15",
+ place:"Bangkok",date:"January 25–28",hotel:"Rak Yim Siam Hotel · Sukhumvit 15",
  blocks:[
-  ["Arrival evening","January 25 · After 6:55 PM arrival",[
-   ["Terminal 21","Shopping and casual food. About 5–10 minutes on foot."],
-   ["amBar","Drinks and a relaxed first night. About 5–10 minutes on foot."]
-  ]],
-  ["Afternoon","January 26 · After cycling tour · Approx. 2–5 PM",[
-   ["Benjakitti Forest Park","Green space and elevated walking paths. About 10–15 minutes by car."],
-   ["Couples massage","Relax after the cycling tour."],
-   ["Terminal 21","Shopping, snacks, and exploring."]
-  ]],
-  ["Dinner and rooftop drinks","January 26 · 6:30–9 PM",[
-   ["Above Eleven rooftop","Rooftop dining and drinks. About 10 minutes on foot / 0.6 km."]
-  ]],
-  ["Morning sightseeing","January 27 · 9 AM–12:30 PM",[
-   ["Grand Palace","Historic royal complex. About 25–40 minutes by car."],
-   ["Wat Pho","Famous temple and reclining Buddha, near the Grand Palace."],
-   ["Wat Arun","Temple across the river; access by ferry."]
-  ]],
-  ["Lunch","January 27 · 12:30–2 PM",[
-   ["Supanniga Eating Room Tha Tien","Thai dining near the riverside temples."],
-   ["sala rattanakosin","Riverside dining with temple views."]
-  ]],
-  ["Afternoon","January 27 · 2–4:30 PM",[
-   ["Jim Thompson House","Cultural and historic house museum. About 15–20 minutes by car."],
-   ["Siam Paragon","Shopping, food, and exploring. About 10–15 minutes by car."]
-  ]],
-  ["Evening tour","January 27 · 5:30 PM confirmed pickup",[
-   ["Private Night Food & Tuk Tuk Adventure Tour","Scheduled private evening food and tuk-tuk tour."]
-  ]]
+  {title:"Arrival evening",time:"Jan 25 · After 6:55 PM arrival",
+   timing:"After airport transfer and hotel check-in",
+   options:[
+    ["b-terminal","Terminal 21","Shopping mall with food courts, restaurants and shops. Roughly 5–10 minutes on foot from the hotel.","bangkok","5–10 min walk"],
+    ["b-ambar","amBar","Rooftop drinks at the Four Points area. Easy first-night outing.","rooftop","Approx. 5–10 min walk"]
+   ]},
+  {title:"Afternoon free time",time:"Jan 26 · Approx. 2–5 PM",
+   timing:"After the scheduled cycling tour; allow time to return to the hotel and freshen up",
+   options:[
+    ["b-ben","Benjakitti Forest Park","Elevated walkways, greenery, lake views and a relaxing break from the city. Approx. 10–15 min drive.","park","10–15 min drive"],
+    ["b-massage","Couples massage","A relaxing Thai massage or spa treatment after the cycling tour.","spa","Choose nearby spa"],
+    ["b-mall","Terminal 21","An easy shopping and food option if you prefer to stay close to the hotel.","bangkok","5–10 min walk"]
+   ]},
+  {title:"Rooftop dinner",time:"Jan 26 · 6:30–9 PM",
+   timing:"After afternoon free time; return to hotel to get ready",
+   options:[
+    ["b-above","Above Eleven","Rooftop restaurant with city views, cocktails and a lively atmosphere. Approx. 10 min walk / 0.6 km.","rooftop","10 min walk"]
+   ]},
+  {title:"Temple sightseeing",time:"Jan 27 · 9 AM–12:30 PM",
+   timing:"Morning sightseeing block; travel between sites by car and ferry",
+   options:[
+    ["b-grand","Grand Palace","Historic royal complex and one of Bangkok's major landmarks. Approx. 25–40 min drive from hotel.","temple","25–40 min drive"],
+    ["b-watpho","Wat Pho","Famous reclining Buddha and temple complex, near the Grand Palace.","temple","Near Grand Palace"],
+    ["b-watarun","Wat Arun","Riverside temple across the Chao Phraya River. Reach it by ferry from the Wat Pho side.","temple","Short ferry crossing"]
+   ]},
+  {title:"Riverside lunch",time:"Jan 27 · 12:30–2 PM",
+   timing:"After temple sightseeing; before the afternoon activity",
+   options:[
+    ["b-supan","Supanniga Eating Room Tha Tien","Thai food in the riverside historic district.","food","Near Wat Pho"],
+    ["b-sala","sala rattanakosin","Riverside restaurant with views toward Wat Arun.","food","Near Wat Pho"]
+   ]},
+  {title:"Afternoon activity",time:"Jan 27 · 2–4:30 PM",
+   timing:"After lunch; leave time to return for the evening pickup",
+   options:[
+    ["b-jim","Jim Thompson House","Museum and traditional Thai architecture. Approx. 15–20 min drive from the riverside.","temple","15–20 min drive"],
+    ["b-siam","Siam Paragon","Large shopping and dining destination. Approx. 10–15 min drive.","bangkok","10–15 min drive"]
+   ]},
+  {title:"Scheduled evening tour",time:"Jan 27 · 5:30 PM confirmed pickup",
+   timing:"After the afternoon sightseeing; scheduled private tour",
+   options:[
+    ["b-foodtour","Private Night Food & Tuk Tuk Adventure","Your booked evening tour exploring Bangkok food and neighborhoods by tuk-tuk.","food","Confirmed pickup"]
+   ]}
  ]
 },
 {
- place:"Chiang Mai",
- stay:"Aksara Heritage · January 28–February 1 · Old City",
+ place:"Chiang Mai",date:"January 28–February 1",hotel:"Aksara Heritage · Old City",
  blocks:[
-  ["Arrival and lunch","January 28 · After 11:20 AM arrival",[
-   ["Light lunch near the hotel","Keep it easy before the scheduled spa."],
-   ["Tha Phae Gate","About 5 minutes on foot."],
-   ["Wat Chedi Luang","About 9 minutes on foot."]
-  ]],
-  ["Scheduled spa","January 28 · 3–5:30 PM",[
-   ["Cheeva Spa couples package","Scheduled couples spa experience."]
-  ]],
-  ["Dinner","January 28 · 6:30–9 PM",[
-   ["Khaamra","About 1.7 km / 5 minutes by car."],
-   ["Huen Muan Jai","Northern Thai dining; short taxi ride."]
-  ]],
-  ["Evening after elephant sanctuary","January 29 · Approx. 5–7 PM return",[
-   ["Relax at the hotel","Take a break after the day's excursion."],
-   ["Explore the Old City","Walk around the historic center."]
-  ]],
-  ["Dinner","January 29 · 7–9 PM",[
-   ["Huen Muan Jai","Northern Thai restaurant."],
-   ["Khaamra","Another dinner option."]
-  ]],
-  ["Afternoon and evening","January 30 · ATV return approx. 2 PM",[
-   ["Relax before cooking class","Keep the afternoon easy."],
-   ["Cooking class","Scheduled 4–8:30 PM. No additional outing planned."]
-  ]],
-  ["Evening after zipline and Sticky Waterfall","January 31 · Approx. 5 PM return",[
-   ["Sunday Walking Street Market","On Rachadamnoen Road near the hotel."],
-   ["Old City dinner","Explore nearby dinner options."],
-   ["Mai Restaurant & Bar rooftop","Rooftop drinks and dining."]
-  ]]
+  {title:"Arrival and light lunch",time:"Jan 28 · After 11:20 AM arrival",
+   timing:"After arrival and check-in; before the scheduled 3 PM spa",
+   options:[
+    ["c-lunch","Light lunch near the hotel","Keep lunch convenient so there is time to settle in before the spa.","food","Old City"],
+    ["c-thaphae","Tha Phae Gate walk","Explore the historic gate and surrounding Old City streets. Approx. 5 min walk.","chiangmai","5 min walk"],
+    ["c-chedi","Wat Chedi Luang","Historic temple complex. Approx. 9 min walk from the hotel.","temple","9 min walk"]
+   ]},
+  {title:"Scheduled spa",time:"Jan 28 · 3–5:30 PM",
+   timing:"Confirmed appointment; after the arrival window",
+   options:[
+    ["c-cheeva","Cheeva Spa couples package","Your scheduled couples spa experience.","spa","Scheduled"]
+   ]},
+  {title:"Dinner",time:"Jan 28 · 6:30–9 PM",
+   timing:"After the spa; allow time to get ready",
+   options:[
+    ["c-khaam","Khaamra","Dinner option in Chiang Mai. Approx. 1.7 km / 5 min drive.","food","5 min drive"],
+    ["c-huen","Huen Muan Jai","Northern Thai cuisine; take a short taxi ride.","food","Short taxi"]
+   ]},
+  {title:"After elephant sanctuary",time:"Jan 29 · Approx. 5–7 PM return",
+   timing:"Free time after the scheduled elephant sanctuary excursion",
+   options:[
+    ["c-hotel","Relax at the hotel","Take a break after the excursion before dinner.","chiangmai","At hotel"],
+    ["c-oldcity","Old City exploration","Walk around the historic center and browse shops and temples.","temple","Walkable"]
+   ]},
+  {title:"Dinner",time:"Jan 29 · 7–9 PM",
+   timing:"After returning from the elephant sanctuary",
+   options:[
+    ["c-huen2","Huen Muan Jai","Northern Thai dinner.","food","Short taxi"],
+    ["c-khaam2","Khaamra","Alternative dinner option.","food","5 min drive"]
+   ]},
+  {title:"Cooking class day",time:"Jan 30 · 2–4 PM free window",
+   timing:"After ATV excursion returns around 2 PM; before cooking class at 4 PM",
+   options:[
+    ["c-rest","Hotel downtime","Rest, shower and prepare for the cooking class. No extra outing recommended.","chiangmai","At hotel"]
+   ]},
+  {title:"After zipline and waterfall",time:"Jan 31 · Approx. 5 PM return",
+   timing:"After the day's excursions; Sunday Walking Street is the evening option",
+   options:[
+    ["c-market","Sunday Walking Street Market","Explore the market along Rachadamnoen Road near the hotel.","market","Near hotel"],
+    ["c-rooftop","Mai Restaurant & Bar rooftop","Rooftop drinks and dining after returning to the Old City.","rooftop","Short ride"],
+    ["c-dinner","Old City dinner","Choose a nearby restaurant and keep the evening flexible.","food","Walkable options"]
+   ]}
  ]
 },
 {
- place:"Krabi",
- stay:"The Tubkaak Krabi Boutique Resort · February 1–5",
+ place:"Krabi",date:"February 1–5",hotel:"The Tubkaak Krabi Boutique Resort",
  blocks:[
-  ["Arrival afternoon","February 1 · After 2:55 PM arrival",[
-   ["Beach and pool time","Settle in and enjoy the resort."],
-   ["Honeymoon drink on the beach","Resort honeymoon benefit at sunset or before dinner."]
-  ]],
-  ["Dinner","February 1 · 7–9 PM",[
-   ["The Arundina","Resort dining."],
-   ["Di Mare","On-site dining option."],
-   ["Tubkaek Seafood","Approximately 350 metres on foot."]
-  ]],
-  ["After kayaking excursion","February 2 · Ao Thalane return approx. 10 AM–6 PM",[
-   ["Resort dinner","Relax after the kayaking excursion."],
-   ["See The Sea Restaurant","About 2.6 km / 5–6 minutes by car."]
-  ]],
-  ["Sunset","February 3 · After Phi Phi tour · Approx. 5–7 PM",[
-   ["Pool and beach relaxation","Enjoy the resort and sunset."],
-   ["Honeymoon drink","Take advantage of the resort honeymoon benefit."]
-  ]],
-  ["Dinner","February 3 · 7–9 PM",[
-   ["BALIBAR On Sunset","Klong Muang area; short taxi ride."],
-   ["Resort dinner","Stay in and enjoy the hotel."]
-  ]],
-  ["Morning adventure","February 4 · 8 AM–12:30 PM",[
-   ["Dragon Crest Mountain hike","Strenuous hike; approximately 7–10 km round trip. About 10–15 minutes by car to the trail area."],
-   ["Private Hong Islands boat trip","Private island and beach excursion."]
-  ]],
-  ["Lunch","February 4 · 12:30–3 PM",[
-   ["Resort lunch","Relax and eat at the hotel."],
-   ["Baan Tha Ley Cafe","Klong Muang area; short taxi ride."]
-  ]],
-  ["Afternoon","February 4 · 3–5:30 PM",[
-   ["Couples spa","Relaxing treatment together."],
-   ["Pool and beach time","Enjoy the resort for the afternoon."]
-  ]],
-  ["Final honeymoon dinner","February 4 · 6:30–9 PM",[
-   ["BALIBAR On Sunset","Sunset atmosphere and dinner."],
-   ["See The Sea Restaurant","Nearby dining option."],
-   ["The Arundina","Resort restaurant."]
-  ]],
-  ["Departure day","February 5 · Flight at 5:20 PM",[
-   ["Morning beach and breakfast","Enjoy the final morning."],
-   ["Luggage storage and resort facilities","Checkout is at noon; ask the resort about facilities before departure."],
-   ["Airport transfer","Confirm pickup time with the transfer provider."]
-  ]]
+  {title:"Arrival afternoon",time:"Feb 1 · After 2:55 PM arrival",
+   timing:"After airport transfer and check-in",
+   options:[
+    ["k-beach","Resort beach and pool","Unpack, relax and enjoy the beach before dinner.","beach","At resort"],
+    ["k-drink","Honeymoon drink","Enjoy a drink together and take in the sunset at the resort.","beach","At resort"]
+   ]},
+  {title:"Dinner",time:"Feb 1 · 7–9 PM",
+   timing:"After the arrival afternoon",
+   options:[
+    ["k-arundina","The Arundina","Resort restaurant option for an easy first evening.","food","At resort"],
+    ["k-dimare","Di Mare","On-site dining option.","food","At resort"],
+    ["k-tubkaek","Tubkaek Seafood","Nearby seafood restaurant, approximately 350 m walk.","food","350 m walk"]
+   ]},
+  {title:"After kayaking",time:"Feb 2 · Approx. 6–6:30 PM return",
+   timing:"After the scheduled Ao Thalane kayaking excursion; keep the evening relaxed",
+   options:[
+    ["k-resort","Dinner at the resort","Relax after a full day on the water without another long transfer.","food","At resort"],
+    ["k-seethesea","See The Sea Restaurant","Nearby dinner option, approx. 2.6 km / 5–6 min drive.","food","5–6 min drive"]
+   ]},
+  {title:"After Phi Phi tour",time:"Feb 3 · Approx. 5–7 PM",
+   timing:"After returning from the scheduled Phi Phi excursion",
+   options:[
+    ["k-sunset","Pool, beach and sunset","Relax at the resort after the boat tour.","beach","At resort"],
+    ["k-balibar","BALIBAR On Sunset","Sunset drinks and dinner around Klong Muang; short taxi ride.","rooftop","Short taxi"]
+   ]},
+  {title:"Morning adventure",time:"Feb 4 · 8 AM–12:30 PM",
+   timing:"Choose one main excursion; both are substantial activities",
+   options:[
+    ["k-dragon","Dragon Crest Mountain hike","Strenuous hike with panoramic views. Allow several hours; approx. 10–15 min drive to trail area.","mountain","10–15 min drive"],
+    ["k-hong","Private Hong Islands boat trip","Private island-hopping excursion with beaches, swimming and scenery.","islands","Boat excursion"]
+   ]},
+  {title:"Lunch",time:"Feb 4 · 12:30–3 PM",
+   timing:"After the morning excursion; allow travel and recovery time",
+   options:[
+    ["k-lunchresort","Resort lunch","Stay close and relax after the morning adventure.","food","At resort"],
+    ["k-baan","Baan Tha Ley Cafe","Cafe option around Klong Muang; short taxi ride.","food","Short taxi"]
+   ]},
+  {title:"Afternoon relaxation",time:"Feb 4 · 3–5:30 PM",
+   timing:"After lunch; before the final honeymoon dinner",
+   options:[
+    ["k-spa","Couples spa","A relaxing treatment together.","spa","At resort"],
+    ["k-pool","Pool and beach","Enjoy the final full afternoon at the resort.","beach","At resort"]
+   ]},
+  {title:"Final honeymoon dinner",time:"Feb 4 · 6:30–9 PM",
+   timing:"After the afternoon relaxation block",
+   options:[
+    ["k-balibar2","BALIBAR On Sunset","Dinner and sunset atmosphere.","rooftop","Short taxi"],
+    ["k-sea2","See The Sea Restaurant","Nearby dining option.","food","5–6 min drive"],
+    ["k-arundina2","The Arundina","Stay at the resort for the final dinner.","food","At resort"]
+   ]},
+  {title:"Departure day",time:"Feb 5 · Flight at 5:20 PM",
+   timing:"Checkout at noon; confirm transfer pickup time",
+   options:[
+    ["k-breakfast","Final beach breakfast","Enjoy one last relaxed morning at the resort.","beach","At resort"],
+    ["k-facilities","Luggage storage and resort facilities","Ask the hotel about post-checkout access before the airport transfer.","beach","At resort"]
+   ]}
  ]
 }
 ];
 
-const planner = document.getElementById("planner");
-const STORAGE_KEY = "honeymoonPlannerSelectionsV2";
-let selections = {};
+let currentPerson="Greg";
+let data=loadData();
 
-function loadSelections() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) selections = JSON.parse(saved);
-  } catch(e) {
-    document.getElementById("savedStatus").textContent =
-      "Saving unavailable in this browser";
-  }
-
-  const hash = window.location.hash;
-  if (hash.startsWith("#picks=")) {
-    try {
-      const shared = JSON.parse(decodeURIComponent(hash.slice(7)));
-      if (shared && typeof shared === "object") {
-        selections = shared;
-        saveSelections();
-        history.replaceState(null,"",window.location.pathname);
-      }
-    } catch(e) {}
-  }
+function loadData(){
+ try{
+  return JSON.parse(localStorage.getItem("honeymoon-demo-v1")) || {
+   Greg:{picks:[],submitted:false},
+   Mackenzie:{picks:[],submitted:false}
+  };
+ }catch(e){
+  return {
+   Greg:{picks:[],submitted:false},
+   Mackenzie:{picks:[],submitted:false}
+  };
+ }
 }
-
-function saveSelections() {
-  try {
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(selections));
-    document.getElementById("savedStatus").textContent =
-      "Saved on this device";
-  } catch(e) {
-    document.getElementById("savedStatus").textContent =
-      "Could not save automatically";
-  }
+function saveData(){
+ localStorage.setItem("honeymoon-demo-v1",JSON.stringify(data));
 }
-
-function makeKey(day,block,choice) {
-  return [day,block,choice].join("|");
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="compare")renderCompare();
+ if(id==="final")renderFinal();
+ if(id==="choose")renderChoices();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-
-function addChoice(parent,day,block,choice,detail) {
-  const key = makeKey(day,block,choice);
-  const label = document.createElement("label");
-  label.className = "choice";
-
-  const input = document.createElement("input");
-  input.type = "checkbox";
-  input.checked = !!selections[key];
-
-  input.addEventListener("change",() => {
-    if (input.checked) selections[key] = true;
-    else delete selections[key];
-    saveSelections();
-    updateSummary();
+function switchPerson(){
+ currentPerson=document.getElementById("person").value;
+ document.getElementById("currentName").textContent=currentPerson;
+ renderChoices();
+}
+function isPicked(id){
+ return data[currentPerson].picks.includes(id);
+}
+function togglePick(id,checked){
+ let arr=data[currentPerson].picks;
+ if(checked && !arr.includes(id))arr.push(id);
+ if(!checked)data[currentPerson].picks=arr.filter(x=>x!==id);
+ data[currentPerson].submitted=false;
+ saveData();
+ updateSelectionStatus();
+}
+function updateSelectionStatus(){
+ let count=data[currentPerson].picks.length;
+ document.getElementById("selectionCount").textContent=count+" options selected";
+ document.getElementById("selectionBar").style.width=Math.min(count/20*100,100)+"%";
+ document.getElementById("submissionStatus").textContent=
+ data[currentPerson].submitted?"Submitted · You can still edit and resubmit.":"Draft · Not submitted yet.";
+}
+function renderChoices(){
+ let html="";
+ days.forEach(day=>{
+  html+=`<div class="day">
+   <div class="dayhead"><h3>${day.place}</h3>
+   <p>${day.date} · ${day.hotel}</p></div><div class="timeline">`;
+  day.blocks.forEach(block=>{
+   html+=`<div class="block">
+    <div class="blocktitle">${block.title}</div>
+    <div class="blocktime">${block.time}</div>
+    <span class="tag">${block.timing}</span>
+    <div class="grid">`;
+   block.options.forEach(o=>{
+    let checked=isPicked(o[0])?"checked":"";
+    html+=`<div class="card">
+     <img src="${photo[o[3]]}" alt="${o[1]}">
+     <div class="cardbody">
+      <div class="meta">${o[4]}</div>
+      <h3>${o[1]}</h3>
+      <p>${o[2]}</p>
+      <label class="pick">
+       <input type="checkbox" ${checked}
+       onchange="togglePick('${o[0]}',this.checked)">
+       Add to my choices
+      </label>
+     </div></div>`;
+   });
+   html+=`</div></div>`;
   });
-
-  const content = document.createElement("span");
-  const strong = document.createElement("strong");
-  strong.textContent = choice;
-  const small = document.createElement("small");
-  small.textContent = detail;
-
-  content.append(strong,small);
-  label.append(input,content);
-  parent.appendChild(label);
+  html+=`</div></div>`;
+ });
+ document.getElementById("itinerary").innerHTML=html;
+ updateSelectionStatus();
 }
-
-function render() {
-  planner.innerHTML = "";
-
-  trip.forEach((day,dayIndex) => {
-    const section = document.createElement("section");
-    section.className = "day";
-
-    const heading = document.createElement("h2");
-    heading.textContent = day.place;
-
-    const stay = document.createElement("div");
-    stay.className = "stay";
-    stay.textContent = day.stay;
-
-    section.append(heading,stay);
-
-    day.blocks.forEach((block,blockIndex) => {
-      const windowBox = document.createElement("div");
-      windowBox.className = "window";
-
-      const h = document.createElement("h3");
-      h.textContent = block[0];
-
-      const time = document.createElement("div");
-      time.className = "time";
-      time.textContent = block[1];
-
-      windowBox.append(h,time);
-
-      block[2].forEach(option => {
-        addChoice(windowBox,day.place,block[0],option[0],option[1]);
-      });
-
-      section.appendChild(windowBox);
+function submitChoices(){
+ if(data[currentPerson].picks.length===0){
+  alert("Select at least one option before submitting.");
+  return;
+ }
+ data[currentPerson].submitted=true;
+ saveData();
+ updateSelectionStatus();
+ alert(currentPerson+"'s choices have been submitted! Switch profiles to enter the other person's choices.");
+}
+function optionById(id){
+ for(const day of days){
+  for(const block of day.blocks){
+   for(const o of block.options){
+    if(o[0]===id)return {day,block,option:o};
+   }
+  }
+ }
+ return null;
+}
+function renderCompare(){
+ let g=data.Greg,m=data.Mackenzie;
+ let ready=g.submitted&&m.submitted;
+ let common=g.picks.filter(x=>m.picks.includes(x));
+ let onlyG=g.picks.filter(x=>!m.picks.includes(x));
+ let onlyM=m.picks.filter(x=>!g.picks.includes(x));
+ let total=g.picks.length+m.picks.length;
+ let percent=total?Math.round(common.length/Math.max(g.picks.length,m.picks.length)*100):0;
+ let html="";
+ if(!g.submitted||!m.submitted){
+  html+=`<div class="panel">
+   <h3>Waiting for both submissions</h3>
+   <p class="note">The comparison becomes available once both people submit.</p>
+   <p>Greg: ${g.submitted?"Submitted ✓":"Not submitted yet"}</p>
+   <p>Mackenzie: ${m.submitted?"Submitted ✓":"Not submitted yet"}</p>
+  </div>`;
+ }
+ if(ready){
+  html+=`<div class="panel">
+   <div class="grid">
+    <div><div class="meta">GREG</div><h2>${g.picks.length}</h2><p class="note">Selected options</p></div>
+    <div><div class="meta">MACKENZIE</div><h2>${m.picks.length}</h2><p class="note">Selected options</p></div>
+   </div>
+   <hr style="border:0;border-top:1px solid var(--line)">
+   <div class="row"><h3>Shared favorites</h3><h2>${common.length}</h2></div>
+   <div class="bar"><span style="width:${percent}%"></span></div>
+   <p class="note">${percent}% overlap compared with the larger selection list.</p>
+  </div>`;
+  html+=comparisonGroup("You both selected",common,"match");
+  html+=comparisonGroup("Greg selected only",onlyG,"greg");
+  html+=comparisonGroup("Mackenzie selected only",onlyM,"mack");
+ }
+ document.getElementById("compareContent").innerHTML=html;
+}
+function comparisonGroup(title,ids,cls){
+ let html=`<div class="panel"><h3>${title} (${ids.length})</h3>`;
+ if(!ids.length)html+=`<p class="note">No options in this category.</p>`;
+ ids.forEach(id=>{
+  let found=optionById(id);
+  if(!found)return;
+  let o=found.option;
+  html+=`<div class="${cls}" style="padding:10px;margin:12px 0">
+   <strong>${o[1]}</strong>
+   <div class="note">${found.day.place} · ${found.block.title}</div>
+   <div class="note">${o[2]}</div>
+  </div>`;
+ });
+ return html+"</div>";
+}
+function renderFinal(){
+ let g=data.Greg,m=data.Mackenzie;
+ let common=g.picks.filter(x=>m.picks.includes(x));
+ let html="";
+ if(!g.submitted||!m.submitted){
+  html=`<div class="empty">Submit both sets of choices to build your final shared itinerary.</div>`;
+ }else if(!common.length){
+  html=`<div class="empty">You haven't selected any matching options yet. Review the comparison page together.</div>`;
+ }else{
+  days.forEach(day=>{
+   let matches=[];
+   day.blocks.forEach(block=>{
+    block.options.forEach(o=>{
+     if(common.includes(o[0]))matches.push({block,o});
     });
-
-    planner.appendChild(section);
-  });
-
-  updateSummary();
-}
-
-function getSelected() {
-  const result = [];
-  trip.forEach(day => {
-    day.blocks.forEach(block => {
-      block[2].forEach(option => {
-        const key = makeKey(day.place,block[0],option[0]);
-        if (selections[key]) {
-          result.push({
-            place:day.place,
-            window:block[0],
-            choice:option[0]
-          });
-        }
-      });
+   });
+   if(matches.length){
+    html+=`<div class="panel"><h3>${day.place}</h3><p class="note">${day.date}</p>`;
+    matches.forEach(x=>{
+     html+=`<div style="padding:10px 0;border-top:1px solid var(--line)">
+      <strong>${x.o[1]}</strong>
+      <div class="note">${x.block.time}</div>
+      <div class="note">${x.o[2]}</div>
+     </div>`;
     });
+    html+="</div>";
+   }
   });
-  return result;
+ }
+ document.getElementById("finalContent").innerHTML=html;
 }
-
-function updateSummary() {
-  const selected = getSelected();
-  const count = selected.length;
-  const all = trip.reduce((sum,day) =>
-    sum + day.blocks.reduce((n,block) => n + block[2].length,0),0);
-
-  document.getElementById("count").textContent =
-    count + " selected";
-  document.getElementById("total").textContent =
-    " / " + all + " options";
-  document.getElementById("progressFill").style.width =
-    (count / all * 100) + "%";
-
-  const summary = document.getElementById("summaryList");
-  summary.innerHTML = "";
-
-  if (!count) {
-    summary.textContent =
-      "Nothing selected yet. Start checking the options above!";
-    return;
-  }
-
-  const grouped = {};
-  selected.forEach(item => {
-    if (!grouped[item.place]) grouped[item.place] = [];
-    grouped[item.place].push(item);
-  });
-
-  Object.keys(grouped).forEach(place => {
-    const title = document.createElement("p");
-    const strong = document.createElement("strong");
-    strong.textContent = place;
-    title.appendChild(strong);
-    summary.appendChild(title);
-
-    grouped[place].forEach(item => {
-      const p = document.createElement("p");
-      p.textContent = "• " + item.choice + " — " + item.window;
-      summary.appendChild(p);
-    });
-  });
-}
-
-function selectionText() {
-  const selected = getSelected();
-  if (!selected.length) return "No honeymoon options selected yet.";
-
-  let text = "Our Honeymoon Picks\n\n";
-  let lastPlace = "";
-
-  selected.forEach(item => {
-    if (item.place !== lastPlace) {
-      text += "\n" + item.place + "\n";
-      lastPlace = item.place;
-    }
-    text += "• " + item.choice + " (" + item.window + ")\n";
-  });
-
-  return text;
-}
-
-async function copyPicks() {
-  const text = selectionText();
-  try {
-    await navigator.clipboard.writeText(text);
-    alert("Your selected list has been copied.");
-  } catch(e) {
-    showTextFallback(text);
-  }
-}
-
-function showTextFallback(text) {
-  document.getElementById("shareArea").style.display = "block";
-  const box = document.getElementById("shareLink");
-  box.value = text;
-  box.focus();
-  box.select();
-  alert("Select and copy the text shown below the buttons.");
-}
-
-async function sharePicks() {
-  const url = new URL(window.location.href);
-  url.hash = "picks=" + encodeURIComponent(JSON.stringify(selections));
-  const shareUrl = url.toString();
-
-  if (navigator.share) {
-    try {
-      await navigator.share({
-        title:"Our Honeymoon Picks",
-        text:"Here are my honeymoon activity and restaurant picks!",
-        url:shareUrl
-      });
-      return;
-    } catch(e) {
-      if (e.name === "AbortError") return;
-    }
-  }
-
-  document.getElementById("shareArea").style.display = "block";
-  document.getElementById("shareLink").value = shareUrl;
-  copyShareLink();
-}
-
-async function copyShareLink() {
-  const box = document.getElementById("shareLink");
-  box.focus();
-  box.select();
-  try {
-    await navigator.clipboard.writeText(box.value);
-    alert("Share link copied. Send it to Mackenzie!");
-  } catch(e) {
-    alert("The link is selected. Use Copy to copy it.");
-  }
-}
-
-function clearPicks() {
-  if (!confirm("Clear all selections on this device?")) return;
-  selections = {};
-  saveSelections();
-  render();
-}
-
-loadSelections();
-render();
+renderChoices();
 </script>
 </body>
 </html>
