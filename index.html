@@ -3,684 +3,297 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#172b29">
-<title>Our Honeymoon | Maldives, Thailand & Beyond</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-
+<title>Our Honeymoon | January 2027</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
 :root {
-  --ink: #20312e;
-  --muted: #6e7973;
-  --green: #34594d;
-  --green-dark: #172b29;
-  --sand: #f5f1e9;
-  --cream: #fbfaf7;
-  --line: #e5e0d6;
-  --gold: #b18c55;
-  --white: #fff;
-  --shadow: 0 8px 28px rgba(31,45,39,.07);
+  --green:#173d35;
+  --green2:#28594d;
+  --gold:#b99a65;
+  --cream:#f7f5ef;
+  --paper:#fffefa;
+  --ink:#26332e;
+  --muted:#788078;
+  --line:#e6e3da;
+  --red:#a34d43;
 }
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--ink);
-  font-family: "DM Sans", sans-serif;
-  line-height: 1.55;
-}
-
-button, a { font: inherit; }
-
-a { color: inherit; }
-
-.hero {
-  min-height: 440px;
-  display: flex;
-  align-items: flex-end;
-  padding: 55px 7%;
-  color: white;
-  background:
-    linear-gradient(90deg, rgba(12,30,28,.72), rgba(12,30,28,.12)),
-    linear-gradient(0deg, rgba(12,30,28,.4), transparent),
-    url("https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=2200&q=85") center 48%/cover;
-}
-
-.hero-content { max-width: 850px; }
-
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 11px;
-  font-weight: 700;
-  color: #e9d5ad;
-}
-
-.hero h1 {
-  font-family: "Playfair Display", serif;
-  font-weight: 400;
-  font-size: clamp(42px, 7vw, 76px);
-  line-height: 1.05;
-  margin: 12px 0;
-}
-
-.hero p {
-  max-width: 580px;
-  color: rgba(255,255,255,.88);
-  font-size: 15px;
-}
-
-.nav-wrap {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(251,250,247,.96);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(12px);
-}
-
-.nav {
-  max-width: 1240px;
-  margin: auto;
-  padding: 0 22px;
-  display: flex;
-  gap: 8px;
-}
-
-.nav button {
-  border: 0;
-  background: transparent;
-  padding: 17px 20px;
-  color: var(--muted);
-  font-weight: 600;
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-}
-
-.nav button.active {
-  color: var(--green);
-  border-bottom-color: var(--green);
-}
-
-main {
-  max-width: 1240px;
-  margin: auto;
-  padding: 35px 22px 80px;
-}
-
-.page { display: none; }
-.page.active { display: block; }
-
-.section-heading {
-  margin: 12px 0 24px;
-}
-
-.section-heading h2 {
-  font: 500 32px "Playfair Display", serif;
-  margin: 0 0 6px;
-}
-
-.section-heading p {
-  margin: 0;
-  color: var(--muted);
-  max-width: 760px;
-}
-
-.summary-grid {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 13px;
-  margin: 25px 0 38px;
-}
-
-.summary-card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 17px;
-}
-
-.summary-card .number {
-  font: 500 26px "Playfair Display", serif;
-  color: var(--green);
-}
-
-.summary-card .label {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 2px;
-}
-
-.destination {
-  margin: 42px 0;
-}
-
-.destination-header {
-  display: flex;
-  align-items: center;
-  gap: 17px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 13px;
-  margin-bottom: 18px;
-}
-
-.destination-header h3 {
-  font: 500 27px "Playfair Display", serif;
-  margin: 0;
-}
-
-.destination-header span {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.destination-image {
-  width: 100%;
-  height: 225px;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 17px;
-}
-
-.hotel-box {
-  background: #f0eee7;
-  border-radius: 10px;
-  padding: 15px 17px;
-  margin: 14px 0 20px;
-  font-size: 13px;
-}
-
-.hotel-box strong { color: var(--green); }
-
-.day-list {
-  display: grid;
-  gap: 10px;
-}
-
-.day {
-  display: grid;
-  grid-template-columns: 105px 1fr;
-  gap: 14px;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 14px 16px;
-}
-
-.day-date {
-  color: var(--green);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .5px;
-}
-
-.day-content strong {
-  display: block;
-  font-size: 14px;
-  margin-bottom: 3px;
-}
-
-.day-content p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.confirmed {
-  display: inline-block;
-  color: #35634e;
-  background: #eaf2eb;
-  border-radius: 20px;
-  font-size: 10px;
-  padding: 3px 8px;
-  margin-left: 5px;
-  vertical-align: 1px;
-  font-weight: 700;
-}
-
-.estimated {
-  display: inline-block;
-  color: #8a6938;
-  background: #f5efe3;
-  border-radius: 20px;
-  font-size: 10px;
-  padding: 3px 8px;
-  margin-left: 5px;
-  vertical-align: 1px;
-  font-weight: 700;
-}
-
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 23px 0 27px;
-}
-
-.filter-bar button {
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  padding: 8px 14px;
-  background: white;
-  color: var(--muted);
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.filter-bar button.active {
-  background: var(--green);
-  border-color: var(--green);
-  color: white;
-}
-
-.gap-section {
-  margin: 35px 0 44px;
-}
-
-.gap-heading {
-  border-left: 3px solid var(--gold);
-  padding: 3px 0 3px 15px;
-  margin-bottom: 16px;
-}
-
-.gap-heading h3 {
-  font: 500 23px "Playfair Display", serif;
-  margin: 0;
-}
-
-.gap-heading p {
-  color: var(--muted);
-  font-size: 12px;
-  margin: 4px 0 0;
-}
-
-.gap-time {
-  display: inline-block;
-  color: var(--green);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .3px;
-  margin-top: 5px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill,minmax(235px,1fr));
-  gap: 14px;
-}
-
-.idea-card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  overflow: hidden;
-  box-shadow: 0 3px 13px rgba(31,45,39,.035);
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.idea-card[hidden] { display: none; }
-
-.photo {
-  height: 137px;
-  overflow: hidden;
-  background: #e9e5dc;
-  position: relative;
-}
-
-.photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform .4s ease;
-}
-
-.idea-card:hover .photo img { transform: scale(1.035); }
-
-.photo.no-photo::after {
-  content: "Photo unavailable";
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.card-body {
-  padding: 13px 14px 14px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.category {
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-size: 9px;
-  font-weight: 700;
-  margin-bottom: 5px;
-}
-
-.card-body h4 {
-  font: 500 18px "Playfair Display", serif;
-  line-height: 1.2;
-  margin: 0 0 7px;
-}
-
-.card-body p {
-  color: var(--muted);
-  font-size: 11.5px;
-  line-height: 1.5;
-  margin: 0 0 9px;
-}
-
-.card-meta {
-  border-top: 1px solid #eeeae2;
-  padding-top: 9px;
-  margin-top: auto;
-  display: grid;
-  gap: 4px;
-}
-
-.card-meta span {
-  font-size: 10.5px;
-  color: var(--muted);
-}
-
-.card-meta b { color: var(--ink); }
-
-.card-link {
-  display: inline-block;
-  margin-top: 10px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--green);
-  text-decoration: none;
-}
-
-.card-link:hover { text-decoration: underline; }
-
-.note {
-  border-radius: 10px;
-  padding: 14px 16px;
-  background: #f0eee7;
-  color: #59645d;
-  font-size: 12px;
-  margin: 15px 0;
-}
-
-.footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 11px;
-  padding: 35px 20px;
-  border-top: 1px solid var(--line);
-}
-
-@media(max-width:760px) {
-  .hero { min-height: 380px; padding: 40px 23px; }
-  main { padding: 25px 15px 55px; }
-  .summary-grid { grid-template-columns: repeat(2,1fr); }
-  .day { grid-template-columns: 78px 1fr; gap: 9px; padding: 12px; }
-  .cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-  .photo { height: 115px; }
-  .card-body { padding: 10px; }
-  .card-body h4 { font-size: 16px; }
-  .card-body p { font-size: 11px; }
-  .card-meta span { font-size: 10px; }
-  .nav { padding: 0 8px; }
-  .nav button { padding: 15px 12px; font-size: 12px; }
-}
-
-@media(max-width:430px) {
-  .cards { grid-template-columns: 1fr 1fr; }
-  .photo { height: 100px; }
-  .card-body h4 { font-size: 15px; }
-  .card-body p { font-size: 10.5px; }
-  .card-meta span { font-size: 9.5px; }
-}
-
-@media(min-width:1000px) {
-  .cards { grid-template-columns: repeat(4,minmax(0,1fr)); }
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+header{background:linear-gradient(135deg,#15382f,#315d50);color:white;padding:42px 20px 32px;text-align:center}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:11px;color:#d9c69d}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+h1{font-size:clamp(34px,6vw,54px);font-weight:500;margin:12px 0 8px}
+header p{margin:0;color:#e5e9e3;font-size:14px}
+.header-line{height:1px;width:65px;background:var(--gold);margin:22px auto}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:#fffefa;border-bottom:1px solid var(--line);padding:12px;position:sticky;top:0;z-index:10}
+nav button{border:0;background:transparent;color:var(--muted);padding:11px 17px;border-radius:5px;font:600 13px 'DM Sans';cursor:pointer}
+nav button.active{background:var(--green);color:white}
+main{max-width:1120px;margin:auto;padding:28px 18px 70px}
+.page{display:none}.page.active{display:block}
+.section-intro{text-align:center;margin:0 auto 28px;max-width:720px}
+.section-intro h2{font-size:30px;font-weight:500;margin:0 0 8px;color:var(--green)}
+.section-intro p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+.destination{margin:34px 0 44px}
+.destination-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.destination-head h2{font-size:27px;margin:0;color:var(--green);font-weight:500}
+.destination-head .dates{font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.destination-head:after{content:"";height:1px;background:var(--line);flex:1}
+.hotel{background:var(--green);color:white;border-radius:8px;padding:17px 20px;margin-bottom:14px;display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+.hotel strong{font-family:'Playfair Display';font-size:18px;font-weight:500}
+.hotel small{display:block;color:#d7e1db;margin-top:4px;font-size:12px}
+.hotel .stay{font-size:12px;color:#e4d2ad}
+.timeline{border-left:1px solid #d9d3c5;margin-left:8px;padding-left:22px}
+.day{position:relative;margin:0 0 18px;padding:15px 17px;background:var(--paper);border:1px solid var(--line);border-radius:7px}
+.day:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--gold);left:-27px;top:22px}
+.day-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.day h3{font-size:18px;font-weight:500;margin:0;color:var(--green)}
+.day-date{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.event{display:flex;gap:10px;margin-top:12px;font-size:13px;line-height:1.55}
+.event-time{min-width:88px;color:var(--green2);font-weight:700;font-size:12px}
+.event-detail{flex:1}
+.tag{display:inline-block;font-size:10px;letter-spacing:.5px;text-transform:uppercase;border-radius:3px;padding:3px 6px;margin-left:5px;background:#eee9dc;color:#75613d}
+.tag.confirmed{background:#e2eee7;color:#2e6549}
+.tag.estimate{background:#f2eee5;color:#8a7044}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.flight{background:#f1eee5;border-radius:5px;padding:10px 12px;margin-top:10px;font-size:12px;line-height:1.6}
+.flight b{color:var(--green)}
+/* ideas */
+.filter-row{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:0 0 24px}
+.filter-row button{background:white;border:1px solid var(--line);border-radius:20px;padding:8px 14px;color:var(--muted);font:600 11px 'DM Sans';cursor:pointer}
+.filter-row button.active{background:var(--green);border-color:var(--green);color:white}
+.gap-section{margin:30px 0 38px}
+.gap-heading{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.gap-heading h3{font-size:21px;color:var(--green);font-weight:500;margin:0 0 5px}
+.gap-heading p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}
+.idea-card{background:var(--paper);border:1px solid var(--line);border-radius:7px;overflow:hidden;display:flex;flex-direction:column}
+.idea-card img{width:100%;height:138px;object-fit:cover;background:#e7e4dc}
+.idea-body{padding:13px;display:flex;flex-direction:column;flex:1}
+.idea-type{font-size:9px;text-transform:uppercase;letter-spacing:1.2px;color:#9b8050;font-weight:700}
+.idea-card h4{font-family:'Playfair Display';font-weight:500;font-size:18px;color:var(--green);margin:5px 0}
+.idea-card p{font-size:12px;line-height:1.55;color:#59635c;margin:5px 0}
+.idea-meta{font-size:11px;color:var(--green2);font-weight:700;margin:7px 0}
+.idea-caveat{font-size:11px!important;color:#89734f!important;background:#f4f0e7;padding:8px;border-radius:4px;margin-top:8px!important}
+.idea-card a{font-size:11px;font-weight:700;color:var(--green2);margin-top:auto;padding-top:12px;text-decoration:none}
+.idea-card a:hover{text-decoration:underline}
+.rep{font-size:9px;color:var(--muted);margin-top:4px}
+/* packing */
+.pack-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.weight-card{background:var(--green);color:white;border-radius:7px;padding:16px}
+.weight-card h3{font-size:17px;font-weight:500;margin:0 0 5px}
+.weight-card p{font-size:11px;color:#d6e0d9;margin:0 0 12px}
+.weight-input{display:flex;align-items:center;gap:8px}
+.weight-input input{width:100%;max-width:110px;background:white;border:0;border-radius:4px;padding:9px;font:600 16px 'DM Sans';color:var(--ink)}
+.weight-input span{font-size:12px;color:#e2e8e3}
+.weight-status{font-size:11px;margin-top:10px;color:#e5d4ae}
+.pack-progress{background:white;border:1px solid var(--line);border-radius:7px;padding:14px 16px;margin-bottom:20px}
+.progress-top{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:9px}
+.progress-top strong{color:var(--green)}
+.progress-track{height:7px;border-radius:10px;background:#ece9e1;overflow:hidden}
+.progress-fill{height:100%;background:var(--green2);width:0%;transition:width .2s}
+.pack-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.pack-tabs button{border:1px solid var(--line);background:white;color:var(--muted);padding:8px 12px;border-radius:4px;font:600 11px 'DM Sans';cursor:pointer}
+.pack-tabs button.active{background:var(--green);color:white;border-color:var(--green)}
+.pack-panel{display:none}.pack-panel.active{display:block}
+.pack-category{background:white;border:1px solid var(--line);border-radius:7px;margin-bottom:13px;overflow:hidden}
+.pack-category h3{font-size:17px;font-weight:500;color:var(--green);margin:0;padding:13px 15px;border-bottom:1px solid var(--line)}
+.pack-list{padding:4px 14px 10px}
+.pack-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f0eee8;font-size:12px;line-height:1.45}
+.pack-item:last-child{border-bottom:0}
+.pack-item input{accent-color:var(--green);width:16px;height:16px;margin:0;flex-shrink:0}
+.pack-item.checked span{text-decoration:line-through;color:#9a9f98}
+.pack-count{font-size:10px;color:var(--muted);font-weight:600;margin-left:6px}
+.pack-actions{display:flex;justify-content:flex-end;margin-top:15px}
+.secondary{border:1px solid #c9c4b7;background:transparent;color:#756e60;padding:9px 13px;border-radius:4px;font:600 11px 'DM Sans';cursor:pointer}
+.warning{background:#f3eee3;border-left:3px solid var(--gold);padding:12px 14px;font-size:12px;line-height:1.6;color:#625b4d;border-radius:3px;margin:15px 0}
+footer{text-align:center;color:#a2a49d;font-size:10px;padding:20px}
+@media(max-width:600px){
+ header{padding:32px 15px 25px}
+ main{padding:22px 13px 50px}
+ nav{gap:3px;padding:8px 4px}
+ nav button{padding:10px 11px;font-size:11px}
+ .pack-summary{grid-template-columns:1fr 1fr;gap:8px}
+ .weight-card{padding:12px}
+ .weight-card h3{font-size:15px}
+ .event-time{min-width:76px}
+ .hotel{padding:14px}
+ .cards{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 }
 </style>
 </head>
-
 <body>
 
-<header class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">January 22 – February 5, 2027</div>
-    <h1>Our Honeymoon</h1>
-    <p>Two weeks of island escapes, incredible food, adventure, cocktails and unforgettable places across the Maldives and Thailand.</p>
-  </div>
+<header>
+  <div class="eyebrow">A journey together</div>
+  <h1>Our Honeymoon</h1>
+  <p>Maldives · Bangkok · Chiang Mai · Krabi</p>
+  <div class="header-line"></div>
+  <p>January 22 – February 5, 2027</p>
 </header>
 
-<div class="nav-wrap">
-  <nav class="nav">
-    <button class="active" data-page="journey">The Journey</button>
-    <button data-page="ideas">Open Time & Ideas</button>
-  </nav>
-</div>
+<nav>
+  <button class="active" data-page="journey">The Journey</button>
+  <button data-page="ideas">Open Time & Ideas</button>
+  <button data-page="packing">Packing List</button>
+</nav>
 
 <main>
 
+<!-- JOURNEY -->
 <section id="journey" class="page active">
-  <div class="section-heading">
+  <div class="section-intro">
     <h2>The Journey</h2>
-    <p>Our confirmed itinerary, hotels and booked experiences, all in one place.</p>
+    <p>Our confirmed stays, flights, and experiences. Times marked as estimates are planning guides rather than confirmed bookings.</p>
   </div>
 
-  <div class="summary-grid">
-    <div class="summary-card"><div class="number">14</div><div class="label">Nights away</div></div>
-    <div class="summary-card"><div class="number">4</div><div class="label">Destinations / stays</div></div>
-    <div class="summary-card"><div class="number">15</div><div class="label">Days together</div></div>
-    <div class="summary-card"><div class="number">3</div><div class="label">Countries / regions of adventure*</div></div>
-  </div>
+  <section class="destination">
+    <div class="destination-head"><h2>Maldives</h2><span class="dates">January 22–25 · 3 nights</span></div>
+    <div class="hotel">
+      <div><strong>The Standard Maldives</strong><small>Huruvalhi Island · Half-board: breakfast and dinner</small></div>
+      <div class="stay">3 nights</div>
+    </div>
+    <div class="timeline">
+      <article class="day">
+        <div class="day-top"><h3>Arrival in Paradise</h3><span class="day-date">Friday · Jan 22</span></div>
+        <div class="event"><span class="event-time">Arrival day</span><span class="event-detail">Arrive in the Maldives, transfer to The Standard, check in, and settle into the resort.</span></div>
+        <div class="event"><span class="event-time">Evening</span><span class="event-detail">Relaxed first evening, sunset, and dinner at the resort. Keep the schedule flexible around the arrival and transfer.</span></div>
+      </article>
+      <article class="day">
+        <div class="day-top"><h3>Resort Day</h3><span class="day-date">Saturday · Jan 23</span></div>
+        <div class="event"><span class="event-time">Morning</span><span class="event-detail">Breakfast and a relaxed start. Enjoy the beach, pool, or lagoon.</span></div>
+        <div class="event"><span class="event-time">Afternoon</span><span class="event-detail">Open time for snorkeling, water activities, or simply enjoying the resort.</span></div>
+        <div class="event"><span class="event-time">Evening</span><span class="event-detail">Dinner at one of the resort restaurants. Consider a special sunset or private dining experience.</span></div>
+      </article>
+      <article class="day">
+        <div class="day-top"><h3>Last Full Maldives Day</h3><span class="day-date">Sunday · Jan 24</span></div>
+        <div class="event"><span class="event-time">All day</span><span class="event-detail">A final full day to enjoy the island. Leave room for a couples experience, snorkeling, or a private beach dinner.</span></div>
+        <div class="note">Confirm restaurant operating nights and any private experiences directly with the resort.</div>
+      </article>
+      <article class="day">
+        <div class="day-top"><h3>Travel to Bangkok</h3><span class="day-date">Monday · Jan 25</span></div>
+        <div class="event"><span class="event-time">12:30 PM</span><span class="event-detail">Flight departs Velana International Airport.</span></div>
+        <div class="event"><span class="event-time">6:55 PM</span><span class="event-detail">Arrive at Don Mueang International Airport, Bangkok.</span></div>
+        <div class="flight"><b>Maldives → Bangkok</b><br>Departure: 12:30 PM · Arrival: 6:55 PM<br>Hotel transfer and check-in after arrival.</div>
+      </article>
+    </div>
+  </section>
 
-  <div class="destination">
-    <div class="destination-header">
-      <h3>Maldives</h3>
-      <span>January 22–25 · 3 nights</span>
+  <section class="destination">
+    <div class="destination-head"><h2>Bangkok</h2><span class="dates">January 25–28 · 3 nights</span></div>
+    <div class="hotel">
+      <div><strong>Rak Yim Siam Hotel</strong><small>81 Sukhumvit 15 · Bangkok</small></div>
+      <div class="stay">3 nights</div>
     </div>
-    <img class="destination-image" src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1500&q=85" alt="Maldives overwater villas and turquoise water">
-    <div class="hotel-box">
-      <strong>Stay:</strong> The Standard, Maldives<br>
-      <strong>Meal plan:</strong> Half-board — breakfast and dinner included.
+    <div class="timeline">
+      <article class="day">
+        <div class="day-top"><h3>Arrival Evening</h3><span class="day-date">Monday · Jan 25</span></div>
+        <div class="event"><span class="event-time">6:55 PM</span><span class="event-detail">Arrive at Don Mueang Airport. Transfer to the hotel, check in, and relax.</span></div>
+        <div class="note">Keep tonight light. Airport transfer duration will depend on traffic.</div>
+      </article>
+      <article class="day">
+        <div class="day-top"><h3>Private Jungle Cycling Tour</h3><span class="day-date">Tuesday · Jan 26</span></div>
+        <div class="event"><span class="event-time">~7:30 AM</span><span class="event-detail">Pickup for the private jungle cycling tour. Breakfast and lunch included.</span></div>
+        <div class="event"><span class="event-time">Afternoon</span><span class="event-detail">Return time not yet confirmed. Leave the rest of the afternoon open for a shower, rest, and an evening out.</span></div>
+        <div class="note">The tour return time is not confirmed, so avoid booking anything with a fixed early-afternoon start.</div>
+      </article>
+      <article class="day">
+        <div class="day-top"><h3>Bangkok by Day and Night</h3><span class="day-date">Wednesday · Jan 27</span></div>
+        <div class="event"><span class="event-time">Morning–PM</span><span class="event-detail">Open daytime window for sightseeing, lunch, and exploring Bangkok.</span></div>
+        <div class="event"><span class="event-time">5:30 PM</span><span class="event-detail">Pickup for the private Night Food & Tuk Tuk Adventure. Dinner included.</span></div>
+        <div class="note">Be ready for the confirmed 5:30 PM pickup. Avoid planning a large meal beforehand.</div>
+      </article>
+      <article class="day">
+        <div class="day-top"><h3>Fly to Chiang Mai</h3><span class="day-date">Thursday · Jan 28</span></div>
+        <div class="event"><span class="event-time">10:00 AM</span><span class="event-detail">Flight departs Bangkok.</span></div>
+        <div class="event"><span class="event-time">11:20 AM</span><span class="event-detail">Arrive in Chiang Mai. Transfer to Aksara Heritage and check in.</span></div>
+        <div class="event"><span class="event-time">3:00–5:30 PM</span><span class="event-detail">Cheeva Spa couples package.</span></div>
+        <div class="flight"><b>Bangkok → Chiang Mai</b><br>Departure: 10:00 AM · Arrival: 11:20 AM</div>
+      </article>
     </div>
-    <div class="day-list">
-      <div class="day">
-        <div class="day-date">Jan 22<br>Friday</div>
-        <div class="day-content">
-          <strong>Arrive in paradise</strong>
-          <p>Arrive at The Standard, settle into the resort and enjoy the first evening. No additional excursion is currently scheduled.</p>
-        </div>
-      </div>
-      <div class="day">
-        <div class="day-date">Jan 23<br>Saturday</div>
-        <div class="day-content">
-          <strong>Full resort day</strong>
-          <p>Open time for the beach, pool, snorkeling, spa, sunset drinks and dinner at one of the resort restaurants.</p>
-        </div>
-      </div>
-      <div class="day">
-        <div class="day-date">Jan 24<br>Sunday</div>
-        <div class="day-content">
-          <strong>Last full day in the Maldives</strong>
-          <p>Another flexible island day. Consider a special dinner, sunset experience or a water activity.</p>
-        </div>
-      </div>
-      <div class="day">
-        <div class="day-date">Jan 25<br>Monday</div>
-        <div class="day-content">
-          <strong>Fly to Bangkok</strong>
-          <p>Flight departs Velana at 12:30 PM and arrives at Don Mueang at 6:55 PM. Transfer to the Bangkok hotel.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+  </section>
 
-  <div class="destination">
-    <div class="destination-header">
-      <h3>Bangkok</h3>
-      <span>January 25–28 · 3 nights</span>
+  <section class="destination">
+    <div class="destination-head"><h2>Chiang Mai</h2><span class="dates">January 28 – February 1 · 4 nights</span></div>
+    <div class="hotel">
+      <div><strong>Aksara Heritage</strong><small>73/1 Rachadamnoen Road · Old City</small></div>
+      <div class="stay">4 nights</div>
     </div>
-    <img class="destination-image" src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1500&q=85" alt="Bangkok city skyline and temples">
-    <div class="hotel-box">
-      <strong>Stay:</strong> Rak Yim Siam Hotel<br>
-      <strong>Address:</strong> 81 Sukhumvit 15, Bangkok.
+    <div class="timeline">
+      <article class="day">
+        <div class="day-top"><h3>Elephant Sanctuary & Hill Tribe Excursion</h3><span class="day-date">Friday · Jan 29</span></div>
+        <div class="event"><span class="event-time">Daytime</span><span class="event-detail">Full-day elephant sanctuary and hill tribe excursion.</span></div>
+        <div class="event"><span class="event-time">5–7 PM</span><span class="event-detail">Estimated return to the hotel.</span></div>
+        <div class="note">Return time is an estimate. Keep dinner plans flexible.</div>
+      </article>
+      <article class="day">
+        <div class="day-top"><h3>ATV Adventure & Thai Cooking Class</h3><span class="day-date">Saturday · Jan 30</span></div>
+        <div class="event"><span class="event-time">Morning</span><span class="event-detail">ATV adventure.</span></div>
+        <div class="event"><span class="event-time">~2:00 PM</span><span class="event-detail">Estimated return from ATV activity.</span></div>
+        <div class="event"><span class="event-time">4–8:30 PM</span><span class="event-detail">Thai cooking class.</span></div>
+        <div class="note">The window between activities is short. Plan to freshen up and have a quick snack rather than travel far.</div>
+      </article>
+      <article class="day">
+        <div class="day-top"><h3>Zipline & Sticky Waterfall</h3><span class="day-date">Sunday · Jan 31</span></div>
+        <div class="event"><span class="event-time">Daytime</span><span class="event-detail">Zipline and Sticky Waterfall excursion.</span></div>
+        <div class="event"><span class="event-time">~5:00 PM</span><span class="event-detail">Estimated return to Chiang Mai.</span></div>
+        <div class="note">Enjoy a relaxed evening after a full day of activities.</div>
+      </article>
+      <article class="day">
+        <div class="day-top"><h3>Travel to Krabi</h3><span class="day-date">Monday · Feb 1</span></div>
+        <div class="event"><span class="event-time">12:55 PM</span><span class="event-detail">Flight departs Chiang Mai.</span></div>
+        <div class="event"><span class="event-time">2:55 PM</span><span class="event-detail">Arrive in Krabi. Transfer to The Tubkaak and check in.</span></div>
+        <div class="flight"><b>Chiang Mai → Krabi</b><br>Departure: 12:55 PM · Arrival: 2:55 PM</div>
+      </article>
     </div>
-    <div class="day-list">
-      <div class="day">
-        <div class="day-date">Jan 25<br>Monday</div>
-        <div class="day-content">
-          <strong>Arrival in Bangkok</strong>
-          <p>Arrive at Don Mueang at 6:55 PM and transfer to Rak Yim Siam Hotel.</p>
-        </div>
-      </div>
-      <div class="day">
-        <div class="day-date">Jan 26<br>Tuesday</div>
-        <div class="day-content">
-          <strong>Private jungle cycling tour <span class="confirmed">Booked</span></strong>
-          <p>Pickup approximately 7:30 AM. Breakfast and lunch included. Return time has not been confirmed.</p>
-        </div>
-      </div>
-      <div class="day">
-        <div class="day-date">Jan 27<br>Wednesday</div>
-        <div class="day-content">
-          <strong>Bangkok at your own pace</strong>
-          <p>Daytime is open. Private Night Food & Tuk Tuk Adventure pickup at 5:30 PM. Dinner included.</p>
-        </div>
-      </div>
-      <div class="day">
-        <div class="day-date">Jan 28<br>Thursday</div>
-        <div class="day-content">
-          <strong>Fly to Chiang Mai</strong>
-          <p>Flight departs Bangkok at 10:00 AM and arrives in Chiang Mai at 11:20 AM. Transfer to Aksara Heritage, then couples spa package at Cheeva Spa from 3:00–5:30 PM.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+  </section>
 
-  <div class="destination">
-    <div class="destination-header">
-      <h3>Chiang Mai</h3>
-      <span>January 28–February 1 · 4 nights</span>
+  <section class="destination">
+    <div class="destination-head"><h2>Krabi</h2><span class="dates">February 1–5 · 4 nights</span></div>
+    <div class="hotel">
+      <div><strong>The Tubkaak Krabi Boutique Resort</strong><small>Premier Pool Villa · Tubkaak Beach</small></div>
+      <div class="stay">4 nights</div>
     </div>
-    <img class="destination-image" src="https://images.unsplash.com/photo-1598970605070-a38a6ccd3a2d?auto=format&fit=crop&w=1500&q=85" alt="Chiang Mai temple and mountains">
-    <div class="hotel-box">
-      <strong>Stay:</strong> Aksara Heritage<br>
-      <strong>Address:</strong> 73/1 Rachadamnoen Road, Old City.
+    <div class="timeline">
+      <article class="day">
+        <div class="day-top"><h3>Arrival & Resort Evening</h3><span class="day-date">Monday · Feb 1</span></div>
+        <div class="event"><span class="event-time">2:55 PM</span><span class="event-detail">Arrive in Krabi and transfer to the resort.</span></div>
+        <div class="event"><span class="event-time">Evening</span><span class="event-detail">Check in, enjoy the pool villa, and have dinner at the resort.</span></div>
+      </article>
+      <article class="day">
+        <div class="day-top"><h3>Ao Thalane Kayaking</h3><span class="day-date">Tuesday · Feb 2</span></div>
+        <div class="event"><span class="event-time">~10 AM–6 PM</span><span class="event-detail">Ao Thalane kayaking excursion, including transfers.</span></div>
+        <div class="note">Approximate overall activity window. Confirm pickup and return details with the operator.</div>
+      </article>
+      <article class="day">
+        <div class="day-top"><h3>Phi Phi Islands</h3><span class="day-date">Wednesday · Feb 3</span></div>
+        <div class="event"><span class="event-time">~7:30 AM</span><span class="event-detail">Early pickup for the Phi Phi Islands tour.</span></div>
+        <div class="event"><span class="event-time">5–7 PM</span><span class="event-detail">Estimated return to the resort.</span></div>
+        <div class="note">A full day on the water. Keep the evening flexible and plan a relaxed dinner.</div>
+      </article>
+      <article class="day">
+        <div class="day-top"><h3>Final Full Day in Krabi</h3><span class="day-date">Thursday · Feb 4</span></div>
+        <div class="event"><span class="event-time">Option A</span><span class="event-detail">Dragon Crest Mountain hike. A strenuous hike with a rewarding viewpoint; plan an early start.</span></div>
+        <div class="event"><span class="event-time">Option B</span><span class="event-detail">Private Hong Islands boat trip. A full-day water and island experience.</span></div>
+        <div class="note">These are alternative full-day plans, not activities to combine. Keep the day open for one choice or a relaxed resort day.</div>
+      </article>
+      <article class="day">
+        <div class="day-top"><h3>Departure</h3><span class="day-date">Friday · Feb 5</span></div>
+        <div class="event"><span class="event-time">12:00 PM</span><span class="event-detail">Hotel checkout.</span></div>
+        <div class="event"><span class="event-time">5:20 PM</span><span class="event-detail">Flight departs Krabi. Airport pickup time to be confirmed.</span></div>
+        <div class="note">Keep the final day local and relaxed. Allow enough time for the airport transfer and check-in.</div>
+      </article>
     </div>
-    <div class="day-list">
-      <div class="day">
-        <div class="day-date">Jan 28<br>Thursday</div>
-        <div class="day-content">
-          <strong>Arrival and couples spa <span class="confirmed">Booked</span></strong>
-          <p>Arrive 11:20 AM. Cheeva Spa couples package from 3:00–5:30 PM.</p>
-        </div>
-      </div>
-      <div class="day">
-        <div class="day-date">Jan 29<br>Friday</div>
-        <div class="day-content">
-          <strong>Elephant sanctuary and hill tribe excursion <span class="confirmed">Booked</span></strong>
-          <p>Full-day experience. Estimated return to Chiang Mai between 5:00 and 7:00 PM.</p>
-        </div>
-      </div>
-      <div class="day">
-        <div class="day-date">Jan 30<br>Saturday</div>
-        <div class="day-content">
-          <strong>ATV adventure and Thai cooking class <span class="confirmed">Booked</span></strong>
-          <p>ATV adventure estimated to finish around 2:00 PM. Thai cooking class from 4:00–8:30 PM.</p>
-        </div>
-      </div>
-      <div class="day">
-        <div class="day-date">Jan 31<br>Sunday</div>
-        <div class="day-content">
-          <strong>Zipline and Sticky Waterfall tour <span class="confirmed">Booked</span></strong>
-          <p>Full-day adventure, with estimated return around 5:00 PM.</p>
-        </div>
-      </div>
-      <div class="day">
-        <div class="day-date">Feb 1<br>Monday</div>
-        <div class="day-content">
-          <strong>Fly to Krabi</strong>
-          <p>Flight departs Chiang Mai at 12:55 PM and arrives in Krabi at 2:55 PM. Transfer to The Tubkaak Krabi Boutique Resort.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="destination">
-    <div class="destination-header">
-      <h3>Krabi</h3>
-      <span>February 1–5 · 4 nights</span>
-    </div>
-    <img class="destination-image" src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?auto=format&fit=crop&w=1500&q=85" alt="Krabi limestone cliffs and tropical beach">
-    <div class="hotel-box">
-      <strong>Stay:</strong> The Tubkaak Krabi Boutique Resort<br>
-      <strong>Room:</strong> Premier Pool Villa.
-    </div>
-    <div class="day-list">
-      <div class="day">
-        <div class="day-date">Feb 1<br>Monday</div>
-        <div class="day-content">
-          <strong>Arrive in Krabi</strong>
-          <p>Flight arrives at 2:55 PM. Transfer to the resort and settle in for the final leg of the honeymoon.</p>
-        </div>
-      </div>
-      <div class="day">
-        <div class="day-date">Feb 2<br>Tuesday</div>
-        <div class="day-content">
-          <strong>Ao Thalane kayaking <span class="confirmed">Booked</span></strong>
-          <p>Approximately 10:00 AM–6:00 PM, including transfers.</p>
-        </div>
-      </div>
-      <div class="day">
-        <div class="day-date">Feb 3<br>Wednesday</div>
-        <div class="day-content">
-          <strong>Phi Phi Islands tour <span class="confirmed">Booked</span></strong>
-          <p>Early pickup, approximately 7:30 AM. Estimated return between 5:00 and 7:00 PM.</p>
-        </div>
-      </div>
-      <div class="day">
-        <div class="day-date">Feb 4<br>Thursday</div>
-        <div class="day-content">
-          <strong>Final full day — choose your adventure</strong>
-          <p>Two main options: Dragon Crest Mountain hike or a private Hong Islands boat trip. These are alternative full-day plans, not activities to combine.</p>
-        </div>
-      </div>
-      <div class="day">
-        <div class="day-date">Feb 5<br>Friday</div>
-        <div class="day-content">
-          <strong>Departure day</strong>
-          <p>Checkout at noon. Flight from Krabi departs at 5:20 PM. Keep the day flexible for lunch and airport transfer.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <p class="note">*The itinerary includes the Maldives and Thailand, with multiple regions within Thailand. Flight and activity times marked as estimates may change. Only items explicitly marked “Booked” are treated as confirmed reservations.</p>
+  </section>
 </section>
 
+<!-- OPEN TIME -->
 <section id="ideas" class="page">
-  <div class="section-heading">
+  <div class="section-intro">
     <h2>Open Time & Ideas</h2>
-    <p>Specific places and experiences to fill the open spaces in the itinerary. Each section explains exactly when the time is available and what fits realistically.</p>
+    <p>Specific places and experiences to fill the gaps around our booked activities. Travel times are approximate and can vary with traffic, weather, and pickup locations.</p>
   </div>
-
-  <div class="filter-bar">
+  <div class="filter-row">
     <button class="active" data-filter="all">All destinations</button>
     <button data-filter="Maldives">Maldives</button>
     <button data-filter="Bangkok">Bangkok</button>
@@ -688,870 +301,847 @@ main {
     <button data-filter="Krabi">Krabi</button>
   </div>
 
-  <!-- MALDIVES -->
-  <div class="gap-section" data-destination="Maldives">
-    <div class="gap-heading">
-      <h3>Maldives — Resort days</h3>
-      <p>January 22–25 · The Standard Maldives</p>
-      <div class="gap-time">Open time between arrival and the January 25 flight</div>
+  <div class="idea-destination" data-destination="Maldives">
+    <section class="gap-section">
+      <div class="gap-heading">
+        <h3>Maldives · Jan 22 — Arrival day</h3>
+        <p>After arrival and resort check-in. Exact arrival and transfer timing is not specified, so keep the evening flexible and stay on the island.</p>
+      </div>
+      <div class="cards">
+        <article class="idea-card">
+          <img loading="lazy" src="https://www.traveltrademaldives.com/assets/2026/03/Photo-3-79.jpg" alt="Onda restaurant">
+          <div class="idea-body">
+            <div class="idea-type">Dinner · Mediterranean</div><h4>Onda</h4>
+            <div class="idea-meta">1–2 hours · On resort</div>
+            <p>Overwater Mediterranean restaurant with lagoon views. A good first-night dinner if you arrive with enough time and energy.</p>
+            <p class="idea-caveat">Dinner service and reservation availability should be confirmed with the resort.</p>
+            <a href="https://www.hyatt.com/the-standard/en-US/mldsm-the-standard-maldives/dining" target="_blank">Resort dining information ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2025/05/12/1646/MLDSM-P0089-BBQ-Shaq-Lifestyle.jpg/MLDSM-P0089-BBQ-Shaq-Lifestyle.16x9.jpg" alt="Beach barbecue dining">
+          <div class="idea-body">
+            <div class="idea-type">Beach dining</div><h4>BBQ Shak</h4>
+            <div class="idea-meta">1.5–2 hours · On resort</div>
+            <p>Beachfront charcoal-grilled seafood and meats. A relaxed island dinner with a more casual atmosphere.</p>
+            <p class="idea-caveat">Check which nights it operates and whether weather affects outdoor dining.</p>
+            <a href="https://www.hyatt.com/the-standard/en-US/mldsm-the-standard-maldives/dining" target="_blank">Resort dining information ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="gap-section">
+      <div class="gap-heading">
+        <h3>Maldives · Jan 23–24 — Two full resort days</h3>
+        <p>Both days are currently open apart from breakfast and dinner included with the half-board stay. These are opportunities for resort experiences rather than off-island travel.</p>
+      </div>
+      <div class="cards">
+        <article class="idea-card">
+          <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/5b77dc9696e76fbe3ff6af0/1623422191556-IKZCHBN0I6G4QAWNXIV2/The%2BStandard%2B-%2BGuduGuda%2BRestaurant.jpg" alt="Guduguda restaurant">
+          <div class="idea-body">
+            <div class="idea-type">Maldivian dining</div><h4>Guduguda</h4>
+            <div class="idea-meta">1.5–2 hours · On resort</div>
+            <p>Traditional Maldivian cuisine in a distinctive low-seating setting. A chance to try local island dishes rather than another standard resort meal.</p>
+            <p class="idea-caveat">The restaurant operates on selected evenings. Confirm its schedule with the resort before planning around it.</p>
+            <a href="https://www.hyatt.com/the-standard/en-US/mldsm-the-standard-maldives/dining" target="_blank">Resort dining information ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80" alt="Snorkeling in clear tropical water">
+          <div class="idea-body">
+            <div class="idea-type">Water activity</div><h4>House reef snorkeling</h4>
+            <div class="idea-meta">1–2 hours · On resort</div>
+            <p>Explore the lagoon and reef around the island. Ask the resort team about the best entry points, current conditions, and guided options.</p>
+            <p class="idea-caveat">Bring reef-safe sun protection and follow resort guidance on currents and marine life.</p>
+            <a href="https://www.standardhotels.com/maldives/properties/huruvalhi" target="_blank">Resort experiences ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1000&q=80" alt="Private tropical beach">
+          <div class="idea-body">
+            <div class="idea-type">Special experience</div><h4>Private beach dinner</h4>
+            <div class="idea-meta">2–3 hours · On resort</div>
+            <p>Arrange a private dinner on the sand for one of the two full resort evenings. This is the most special-occasion option for the Maldives portion.</p>
+            <p class="idea-caveat">Ask about menus, pricing, weather arrangements, and availability in advance.</p>
+            <a href="https://www.standardhotels.com/maldives/properties/huruvalhi" target="_blank">Contact the resort ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="idea-destination" data-destination="Bangkok">
+    <section class="gap-section">
+      <div class="gap-heading">
+        <h3>Bangkok · Jan 25 — After arrival at 6:55 PM</h3>
+        <p>After the flight from the Maldives and transfer to Rak Yim Siam Hotel. Keep plans close to Sukhumvit 15; a long cross-city trip is not worthwhile tonight.</p>
+      </div>
+      <div class="cards">
+        <article class="idea-card">
+          <img loading="lazy" src="https://d2e5ushqwiltxm.cloudfront.net/wp-content/uploads/sites/247/2021/01/08030538/Rainforest-1-700x700.jpg" alt="Rainforest Rooftop Bar">
+          <div class="idea-body">
+            <div class="idea-type">Rooftop bar</div><h4>Rainforest Rooftop Bar</h4>
+            <div class="idea-meta">1–2 hours · Short walk from hotel</div>
+            <p>Garden-style rooftop bar at Mövenpick Hotel Sukhumvit 15. Cocktails and a relaxed first look at Bangkok from above.</p>
+            <p class="idea-caveat">Only go if the airport transfer and check-in leave you with enough energy.</p>
+            <a href="https://www.movenpickbangkoksukhumvit15.com/restaurants-bars/rainforest-rooftop-bar/" target="_blank">Venue information ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://cdn.myfunnow.com/imgs/product/album/IMG_3849-Edit%281%29_724e0d.jpg" alt="The Mini Bar">
+          <div class="idea-body">
+            <div class="idea-type">Cocktail bar</div><h4>The Mini Bar</h4>
+            <div class="idea-meta">1 hour · Sukhumvit 15 area</div>
+            <p>A smaller, speakeasy-style cocktail option at Samala Hotel. A convenient choice for one drink without making a full night of it.</p>
+            <p class="idea-caveat">Check current opening hours before walking over.</p>
+            <a href="https://www.samalahotels.com/" target="_blank">Hotel information ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="gap-section">
+      <div class="gap-heading">
+        <h3>Bangkok · Jan 26 — After the jungle cycling tour</h3>
+        <p>Pickup is approximately 7:30 AM. The tour return time is not confirmed, so these ideas are for after you return, shower, and have some downtime. No fixed afternoon booking recommended.</p>
+      </div>
+      <div class="cards">
+        <article class="idea-card">
+          <img loading="lazy" src="https://bangkokvenues.com/images/venues/abandoned-mansion-2.webp" alt="Abandoned Mansion cocktail bar">
+          <div class="idea-body">
+            <div class="idea-type">Cocktail bar · Live music</div><h4>Abandoned Mansion</h4>
+            <div class="idea-meta">1.5–2 hours · Short ride</div>
+            <p>A Prohibition-era-inspired cocktail bar with a dramatic interior, live music, and a lively atmosphere. A fun evening stop after an active day.</p>
+            <p class="idea-caveat">Can get loud and busy. Check the music schedule and opening hours.</p>
+            <a href="https://www.timeout.com/bangkok/bars/abandoned-mansion" target="_blank">Venue details ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://www.peninsula.com/-/media/images/the-peninsula-hotels/pencities/bangkok/2018/03-bangkok-above-eleven.jpg?hash=291738C829A6EA12F3E858BE34DCDF4A&mw=1520" alt="Above Eleven rooftop">
+          <div class="idea-body">
+            <div class="idea-type">Rooftop · Japanese-Peruvian</div><h4>Above Eleven</h4>
+            <div class="idea-meta">2 hours · Short taxi or ride</div>
+            <p>High-rise rooftop restaurant and bar with Nikkei food, skyline views, cocktails, and a more energetic evening atmosphere.</p>
+            <p class="idea-caveat">Smart casual dress code. Avoid sandals and flip-flops. Reservations recommended.</p>
+            <a href="https://aboveeleven.com/bangkok/" target="_blank">Reservations and menu ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=80" alt="Cocktails at a rooftop bar">
+          <div class="idea-body">
+            <div class="idea-type">Rooftop · Representative image</div><h4>Rainforest Rooftop Bar</h4>
+            <div class="idea-meta">1–2 hours · Short walk</div>
+            <p>A convenient nearby option if you would rather not travel far after the cycling tour. Enjoy a drink and the rooftop garden setting.</p>
+            <p class="idea-caveat">The image is representative of rooftop cocktails, not a photograph of the venue.</p>
+            <a href="https://www.movenpickbangkoksukhumvit15.com/restaurants-bars/rainforest-rooftop-bar/" target="_blank">Venue information ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="gap-section">
+      <div class="gap-heading">
+        <h3>Bangkok · Jan 27 — Before the 5:30 PM night tour pickup</h3>
+        <p>Morning through late afternoon is open. The night food and tuk-tuk tour includes dinner, so focus on sightseeing and a lighter lunch. Allow for Bangkok traffic when crossing town.</p>
+      </div>
+      <div class="cards">
+        <article class="idea-card">
+          <img loading="lazy" src="https://www.budgetworldtravel.com/images/posts/wiki/_2_c31205ef.jpg" alt="Wat Arun temple">
+          <div class="idea-body">
+            <div class="idea-type">Temple · Riverside</div><h4>Wat Arun</h4>
+            <div class="idea-meta">1–1.5 hours · Around 30–45 min each way</div>
+            <p>One of Bangkok's most photogenic temples, known for its detailed porcelain-covered central tower. Visit in the morning or early afternoon for photos.</p>
+            <p class="idea-caveat">Dress modestly with shoulders and knees covered. Check the day's opening hours and allow extra time for traffic and river crossing.</p>
+            <a href="https://www.tourismthailand.org/" target="_blank">Thailand tourism information ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://airial.travel/_next/image?q=70&url=https%3A%2F%2Fmedia-cdn.tripadvisor.com%2Fmedia%2Fphoto-w%2F23%2F6f%2F1d%2F9d%2Fbefore-sunset.jpg&w=3840" alt="Supanniga Eating Room riverside">
+          <div class="idea-body">
+            <div class="idea-type">Thai restaurant · Riverside</div><h4>Supanniga Eating Room · Tha Tien</h4>
+            <div class="idea-meta">1–1.5 hours · Near Wat Pho and Wat Arun</div>
+            <p>Thai dishes with a riverside setting and views toward Wat Arun. A strong lunch choice if you spend the day around the historic riverfront.</p>
+            <p class="idea-caveat">Reserve a riverside table if available. Keep lunch moderate because dinner is included on the evening tour.</p>
+            <a href="https://www.supannigaeatingroom.com/" target="_blank">Restaurant information ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://static2.menufyy.com/jhol-coastal-indian-cuisine-albums-1.jpg" alt="JHOL Coastal Indian Cuisine">
+          <div class="idea-body">
+            <div class="idea-type">Restaurant · Coastal Indian</div><h4>JHOL</h4>
+            <div class="idea-meta">1–1.5 hours · Sukhumvit Soi 18</div>
+            <p>Modern coastal Indian cuisine with seafood, creative flavors, and cocktails. A good alternative if you prefer to stay closer to the hotel.</p>
+            <p class="idea-caveat">Lunch and dinner service are separate. Check the lunch schedule and reserve if possible.</p>
+            <a href="https://www.jholrestaurant.com/" target="_blank">Menu and reservations ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="idea-destination" data-destination="Chiang Mai">
+    <section class="gap-section">
+      <div class="gap-heading">
+        <h3>Chiang Mai · Jan 28 — Between arrival and Cheeva Spa</h3>
+        <p>Flight arrives at 11:20 AM. Spa is confirmed for 3:00–5:30 PM. Allow for airport transfer, hotel check-in, and lunch; keep any extra activity nearby.</p>
+      </div>
+      <div class="cards">
+        <article class="idea-card">
+          <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/5261b544e4b0696c7209e994/1482776331076-CMRY22LCBAA7SO1B2B7O/image-asset.jpeg" alt="GRAPH Cafe">
+          <div class="idea-body">
+            <div class="idea-type">Specialty coffee</div><h4>GRAPH Cafe</h4>
+            <div class="idea-meta">30–45 min · Old City</div>
+            <p>A small specialty coffee bar known for inventive drinks and photogenic presentations. A quick stop if check-in and lunch leave time.</p>
+            <p class="idea-caveat">Do not let this cut into the transfer or spa arrival buffer.</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=GRAPH+Cafe+Chiang+Mai" target="_blank">Find on map ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://img.bigfang.tw/2023/02/1676899264-3fb5ed13afe8714a7e5d13ee506003dd.jpg" alt="Cheeva Spa">
+          <div class="idea-body">
+            <div class="idea-type">Booked experience</div><h4>Cheeva Spa</h4>
+            <div class="idea-meta">3:00–5:30 PM · Confirmed</div>
+            <p>Your couples spa package. Arrive with enough time to check in and settle before the treatment.</p>
+            <p class="idea-caveat">Keep the morning and early afternoon relaxed after the flight.</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Cheeva+Spa+Chiang+Mai" target="_blank">Find on map ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="gap-section">
+      <div class="gap-heading">
+        <h3>Chiang Mai · Jan 28 — After Cheeva Spa, from 5:30 PM</h3>
+        <p>After the confirmed 3:00–5:30 PM spa package. Dinner and evening entertainment are open.</p>
+      </div>
+      <div class="cards">
+        <article class="idea-card">
+          <img loading="lazy" src="https://tluxe-aws.hmgcdn.com/public/article/2017/atl_20180427152604_812.jpg" alt="The House by Ginger">
+          <div class="idea-body">
+            <div class="idea-type">Restaurant · Thai · Michelin Bib Gourmand</div><h4>THE HOUSE by Ginger</h4>
+            <div class="idea-meta">1.5–2 hours · Old City</div>
+            <p>Stylish Thai dining in a restored heritage house with a courtyard and cocktail lounge. A great first-night dinner after the spa.</p>
+            <p class="idea-caveat">Reserve a table, especially for dinner.</p>
+            <a href="https://www.thehousebygingercm.com/" target="_blank">Restaurant website ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://vietnamdecouverte.com/pic/blog/images/HF-Kiti-Panit-2048x1000-1%20%281%29.jpg" alt="Kiti Panit restaurant">
+          <div class="idea-body">
+            <div class="idea-type">Northern Thai · Heritage dining</div><h4>Kiti Panit</h4>
+            <div class="idea-meta">1.5–2 hours · Tha Phae Road</div>
+            <p>Beautifully restored teak mansion serving Northern Thai and Lanna dishes. The building and courtyard make the experience feel special.</p>
+            <p class="idea-caveat">Book ahead and request a table in the historic house if possible.</p>
+            <a href="https://www.kitipanit.com/" target="_blank">Restaurant website ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format%3Dwebp%2Cw%3D1200/QwRY54Li1HMwD7oNfocZkGMEu2TNdBINyewqrggBUG" alt="North Gate Jazz Co-op">
+          <div class="idea-body">
+            <div class="idea-type">Live music · Bar</div><h4>North Gate Jazz Co-Op</h4>
+            <div class="idea-meta">1–2 hours · Old City</div>
+            <p>A lively local jazz bar with nightly live music. A fun way to finish the evening after dinner.</p>
+            <p class="idea-caveat">It gets crowded. Arrive early if you want a seat; check the current music schedule.</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=North+Gate+Jazz+Co-op+Chiang+Mai" target="_blank">Find on map ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="gap-section">
+      <div class="gap-heading">
+        <h3>Chiang Mai · Jan 29 — After elephant sanctuary excursion</h3>
+        <p>Estimated return 5–7 PM. Once back at the hotel, freshen up and choose dinner based on the actual return time.</p>
+      </div>
+      <div class="cards">
+        <article class="idea-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=80" alt="Thai dinner setting">
+          <div class="idea-body">
+            <div class="idea-type">Thai dining · Representative image</div><h4>THE HOUSE by Ginger</h4>
+            <div class="idea-meta">1.5–2 hours · Old City</div>
+            <p>Return to the stylish heritage-house restaurant for Thai dishes and cocktails. A good dinner choice after a full excursion day.</p>
+            <p class="idea-caveat">Representative dining image, not a photograph of the restaurant. Confirm the kitchen's last seating.</p>
+            <a href="https://www.thehousebygingercm.com/" target="_blank">Restaurant website ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80" alt="Restaurant interior">
+          <div class="idea-body">
+            <div class="idea-type">Heritage restaurant · Representative image</div><h4>Kiti Panit</h4>
+            <div class="idea-meta">1.5–2 hours · Old City</div>
+            <p>Northern Thai dishes in a restored teak mansion. Choose this for a slower, more atmospheric dinner.</p>
+            <p class="idea-caveat">Representative interior image. Reserve and confirm opening hours.</p>
+            <a href="https://www.kitipanit.com/" target="_blank">Restaurant website ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="gap-section">
+      <div class="gap-heading">
+        <h3>Chiang Mai · Jan 30 — Between ATV return and cooking class</h3>
+        <p>ATV return is estimated around 2:00 PM. Cooking class runs 4:00–8:30 PM. This is a short reset window, not a sightseeing window.</p>
+      </div>
+      <div class="cards">
+        <article class="idea-card">
+          <img loading="lazy" src="https://res.klook.com/images/w_1200%2Ch_630%2Cc_fill%2Cq_65/w_80%2Cx_15%2Cy_15%2Cg_south_west%2Cl_Klook_water_br_trans_yhcmh3/activities/qhv4sgea7q7gz8l3oy9m/CheevaSpaExperienceinChiangmai-Klook.jpg" alt="Spa treatment room">
+          <div class="idea-body">
+            <div class="idea-type">Rest · Hotel downtime</div><h4>Reset at Aksara Heritage</h4>
+            <div class="idea-meta">45–60 min · At the hotel</div>
+            <p>Return, shower, change, and have a light snack before the cooking class. This is the sensible option between two activities.</p>
+            <p class="idea-caveat">Do not plan a distant cafe or attraction unless the ATV tour returns significantly earlier than expected.</p>
+            <a href="https://www.aksaraheritage.com/" target="_blank">Hotel information ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=80" alt="Coffee shop">
+          <div class="idea-body">
+            <div class="idea-type">Coffee · Representative image</div><h4>GRAPH Cafe</h4>
+            <div class="idea-meta">30–45 min · Old City</div>
+            <p>A quick specialty coffee stop if you have enough time after returning from the ATV activity.</p>
+            <p class="idea-caveat">Representative coffee shop image. Keep a generous buffer for the 4 PM class.</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=GRAPH+Cafe+Chiang+Mai" target="_blank">Find on map ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="gap-section">
+      <div class="gap-heading">
+        <h3>Chiang Mai · Jan 31 — After zipline and Sticky Waterfall</h3>
+        <p>Estimated return around 5:00 PM. The evening is open; choose a relaxed dinner or live music.</p>
+      </div>
+      <div class="cards">
+        <article class="idea-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="Dinner restaurant">
+          <div class="idea-body">
+            <div class="idea-type">Northern Thai · Representative image</div><h4>Kiti Panit</h4>
+            <div class="idea-meta">1.5–2 hours · Old City</div>
+            <p>Finish the Chiang Mai stay with Northern Thai food in a historic teak building.</p>
+            <p class="idea-caveat">Representative restaurant image. Book ahead and check the evening schedule.</p>
+            <a href="https://www.kitipanit.com/" target="_blank">Restaurant website ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1000&q=80" alt="Live music">
+          <div class="idea-body">
+            <div class="idea-type">Live music · Representative image</div><h4>North Gate Jazz Co-Op</h4>
+            <div class="idea-meta">1–2 hours · Old City</div>
+            <p>Live jazz in a lively, casual setting. A fun final night in Chiang Mai if you still have energy.</p>
+            <p class="idea-caveat">Representative live-music image. Check the night's schedule and expect crowds.</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=North+Gate+Jazz+Co-op+Chiang+Mai" target="_blank">Find on map ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="idea-destination" data-destination="Krabi">
+    <section class="gap-section">
+      <div class="gap-heading">
+        <h3>Krabi · Feb 1 — After arrival at 2:55 PM</h3>
+        <p>After the flight and transfer to The Tubkaak. Keep the first afternoon and evening at the resort or nearby.</p>
+      </div>
+      <div class="cards">
+        <article class="idea-card">
+          <img loading="lazy" src="https://www.thai2siam.com/sites/default/files/styles/slideshow-small/public/business_gallery/arundina5.jpg?itok=XfDu0oU0" alt="The Arundina restaurant">
+          <div class="idea-body">
+            <div class="idea-type">Resort restaurant · Thai</div><h4>The Arundina</h4>
+            <div class="idea-meta">1.5–2 hours · At the resort</div>
+            <p>Beachfront restaurant at The Tubkaak serving Thai and international dishes. An easy first dinner without needing another transfer.</p>
+            <p class="idea-caveat">Ask for a beachside table and check the current dinner menu.</p>
+            <a href="https://www.tubkaakresort.com/" target="_blank">Resort information ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://images.trvl-media.com/lodging/33000000/32550000/32546700/32546675/3096950c.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575" alt="Tubkaek Seafood restaurant">
+          <div class="idea-body">
+            <div class="idea-type">Seafood · Beachfront</div><h4>Tubkaek Seafood</h4>
+            <div class="idea-meta">1.5 hours · Nearby along Tubkaek Beach</div>
+            <p>A casual seafood and Thai-food option close to the resort. Good for a relaxed dinner with a local feel.</p>
+            <p class="idea-caveat">Confirm current opening hours and the easiest walking or transfer route with the hotel.</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Tubkaek+Seafood+Krabi" target="_blank">Find on map ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="gap-section">
+      <div class="gap-heading">
+        <h3>Krabi · Feb 2 — After Ao Thalane kayaking</h3>
+        <p>Kayaking is approximately 10 AM–6 PM including transfers. Once back at the resort, dinner is the main open window.</p>
+      </div>
+      <div class="cards">
+        <article class="idea-card">
+          <img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/e0/a6/5f/the-beach-club-krabi.jpg?h=-1&s=1&w=1200" alt="The Beach Club Krabi">
+          <div class="idea-body">
+            <div class="idea-type">Beach club · Cocktails</div><h4>The Beach Club Krabi</h4>
+            <div class="idea-meta">1.5–2 hours · Short drive</div>
+            <p>A more social beach-club atmosphere with poolside lounging, cocktails, music, and food. A good contrast to a quiet resort evening.</p>
+            <p class="idea-caveat">After kayaking, check energy levels and transport. Confirm the evening entertainment schedule.</p>
+            <a href="https://www.thebeachkrabi.com/restaurant/" target="_blank">Venue information ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://www.banyantree.com/assets/2023-02/BTTHKB_WK_1122_dining_saffron_HR0001-1.jpg" alt="Saffron at Banyan Tree Krabi">
+          <div class="idea-body">
+            <div class="idea-type">Fine dining · Thai</div><h4>Saffron at Banyan Tree</h4>
+            <div class="idea-meta">2 hours · Short drive</div>
+            <p>Refined Thai dining for a more elevated dinner. A special-occasion choice with a sophisticated setting.</p>
+            <p class="idea-caveat">Reserve ahead and arrange round-trip transportation with the resort.</p>
+            <a href="https://www.banyantree.com/thailand/krabi/dining/saffron" target="_blank">Restaurant information ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://www.banyantree.com/_next/image?q=75&url=https%3A%2F%2Fwww.banyantree.com%2Fassets%2F2021-10%2FThe-Naga-Kitchen-1_1920-x1080.jpg&w=1200" alt="The Naga Kitchen">
+          <div class="idea-body">
+            <div class="idea-type">Destination dining</div><h4>The Naga Kitchen</h4>
+            <div class="idea-meta">1.5–2 hours · Banyan Tree Krabi</div>
+            <p>A polished dining setting with Thai and international options. Worth considering for a special resort-style evening.</p>
+            <p class="idea-caveat">Check dinner service, availability, and transfer arrangements before committing.</p>
+            <a href="https://www.banyantree.com/thailand/krabi" target="_blank">Resort information ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="gap-section">
+      <div class="gap-heading">
+        <h3>Krabi · Feb 3 — After Phi Phi Islands tour</h3>
+        <p>Early pickup around 7:30 AM, with an estimated return between 5 and 7 PM. Keep dinner flexible and close to the resort.</p>
+      </div>
+      <div class="cards">
+        <article class="idea-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=1000&q=80" alt="Beachfront restaurant at sunset">
+          <div class="idea-body">
+            <div class="idea-type">Resort dining · Representative image</div><h4>The Arundina</h4>
+            <div class="idea-meta">1–1.5 hours · At the resort</div>
+            <p>Keep it easy with a beachfront dinner at the hotel after a long day on the water.</p>
+            <p class="idea-caveat">Representative beachfront dining image. Confirm kitchen hours and reserve a preferred table.</p>
+            <a href="https://www.tubkaakresort.com/" target="_blank">Resort information ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=1000&q=80" alt="Seafood dinner">
+          <div class="idea-body">
+            <div class="idea-type">Seafood · Representative image</div><h4>Tubkaek Seafood</h4>
+            <div class="idea-meta">1–1.5 hours · Nearby</div>
+            <p>A casual seafood dinner if you want to get out of the resort without making a big evening of it.</p>
+            <p class="idea-caveat">Representative seafood image. Confirm opening hours and transport.</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Tubkaek+Seafood+Krabi" target="_blank">Find on map ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="gap-section">
+      <div class="gap-heading">
+        <h3>Krabi · Feb 4 — Final full day</h3>
+        <p>Choose one main experience. Dragon Crest is a strenuous hike; Hong Islands is a full-day boat outing. Both require an early start and should not be combined.</p>
+      </div>
+      <div class="cards">
+        <article class="idea-card">
+          <img loading="lazy" src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/0d/0b/f1/e8.jpg" alt="Dragon Crest Mountain viewpoint">
+          <div class="idea-body">
+            <div class="idea-type">Full-day option A · Hiking</div><h4>Dragon Crest Mountain</h4>
+            <div class="idea-meta">3–5 hours hiking + transfers</div>
+            <p>A challenging uphill trail through the national park leading to a dramatic panoramic viewpoint over the Krabi coastline. A memorable active final day.</p>
+            <p class="idea-caveat">Start early, bring plenty of water, proper shoes, and sun protection. Check trail access and weather. This is a strenuous hike.</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Dragon+Crest+Mountain+Krabi" target="_blank">Trail location ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=80" alt="Tropical turquoise sea">
+          <div class="idea-body">
+            <div class="idea-type">Full-day option B · Representative image</div><h4>Private Hong Islands Boat Trip</h4>
+            <div class="idea-meta">5–7 hours · Boat and transfers</div>
+            <p>Arrange a private longtail or speedboat to explore the Hong Islands, lagoons, beaches, and clear-water swimming spots at your own pace.</p>
+            <p class="idea-caveat">Representative tropical-water image, not a specific Hong Islands photograph. Confirm boat type, route, fees, and weather policy.</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Hong+Islands+Krabi" target="_blank">Find the islands ↗</a>
+          </div>
+        </article>
+        <article class="idea-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" alt="Tropical beach">
+          <div class="idea-body">
+            <div class="idea-type">Relaxed alternative · Representative image</div><h4>Resort & Tubkaek Beach Day</h4>
+            <div class="idea-meta">Flexible · At the resort</div>
+            <p>If you would rather not take another excursion, enjoy the pool villa, beach, cocktails, and a slow final full day together.</p>
+            <p class="idea-caveat">A great option if you want to arrive home rested rather than squeeze in another big activity.</p>
+            <a href="https://www.tubkaakresort.com/" target="_blank">Resort information ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="gap-section">
+      <div class="gap-heading">
+        <h3>Krabi · Feb 5 — Checkout and departure</h3>
+        <p>Checkout at noon. Flight departs at 5:20 PM. Airport pickup time is not yet confirmed, so keep the day local and leave a comfortable transfer buffer.</p>
+      </div>
+      <div class="cards">
+        <article class="idea-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="Restaurant lunch setting">
+          <div class="idea-body">
+            <div class="idea-type">Lunch · Representative image</div><h4>The Arundina</h4>
+            <div class="idea-meta">1 hour · At the resort</div>
+            <p>Have lunch at the resort before departing, if the airport pickup timing allows.</p>
+            <p class="idea-caveat">Confirm the pickup time first. Do not plan a separate excursion or distant restaurant.</p>
+            <a href="https://www.tubkaakresort.com/" target="_blank">Resort information ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- PACKING -->
+<section id="packing" class="page">
+  <div class="section-intro">
+    <h2>The Packing List</h2>
+    <p>Everything for 14 nights across four destinations. Tick items off as you pack; your progress is saved automatically on this device.</p>
+  </div>
+
+  <div class="pack-summary">
+    <div class="weight-card">
+      <h3>Checked Bag</h3>
+      <p>Maximum allowance: 44 lb</p>
+      <div class="weight-input"><input type="number" min="0" max="100" step=".1" id="checkedWeight" placeholder="0"><span>lb packed</span></div>
+      <div class="weight-status" id="checkedStatus">Target: 38–40 lb to leave room.</div>
     </div>
-    <p class="note">There are no other booked excursions currently listed for these resort days. These are on-island options, so they avoid unnecessary travel and work around the half-board breakfast and dinner plan.</p>
-    <div class="cards">
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://www.traveltrademaldives.com/assets/2026/03/Photo-3-79.jpg" alt="Onda restaurant at The Standard Maldives"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Date night</div>
-          <h4>Onda</h4>
-          <p>Overwater Mediterranean restaurant with ocean views and an especially good sunset setting. A strong choice for a more dressed-up dinner or cocktails over the water.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Sunset and romantic dinner</span>
-            <span><b>Location:</b> At the resort</span>
-            <span><b>Timing:</b> Dinner; bar from around 5 PM</span>
-          </div>
-          <a class="card-link" href="https://www.hyatt.com/the-standard/en-US/mldsm-the-standard-maldives/dining" target="_blank" rel="noopener">Restaurant details ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/5b77dc9696e76fbe3ff6af0f/1623422191556-IKZCHBN0I6G4QAWNXIV2/The%2BStandard%2B-%2BGuduGuda%2BRestaurant.jpg" alt="Guduguda restaurant at The Standard Maldives"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Local cuisine</div>
-          <h4>Guduguda</h4>
-          <p>Traditional Maldivian cuisine in a relaxed, low-seating setting. A chance to try local island dishes rather than another international resort menu.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Maldivian food experience</span>
-            <span><b>Location:</b> At the resort</span>
-            <span><b>Timing:</b> Select evenings; confirm schedule</span>
-          </div>
-          <a class="card-link" href="https://www.hyatt.com/the-standard/en-US/mldsm-the-standard-maldives/dining" target="_blank" rel="noopener">Restaurant details ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2025/05/12/1646/MLDSM-P0089-BBQ-Lifestyle.jpg/MLDSM-P0089-BBQ-Lifestyle.16x9.jpg" alt="Beach barbecue dining at The Standard Maldives"></div>
-        <div class="card-body">
-          <div class="category">Beach dining</div>
-          <h4>BBQ Shak</h4>
-          <p>Casual beachside grilled seafood and meats. A good alternative to the more formal overwater dining experience.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Relaxed beach dinner</span>
-            <span><b>Location:</b> At the resort</span>
-            <span><b>Timing:</b> Evening; check operating nights</span>
-          </div>
-          <a class="card-link" href="https://www.hyatt.com/the-standard/en-US/mldsm-the-standard-maldives/dining" target="_blank" rel="noopener">Dining details ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=80" alt="Tropical cocktail bar atmosphere"></div>
-        <div class="card-body">
-          <div class="category">Bar · Cocktails</div>
-          <h4>Todis Bar</h4>
-          <p>Poolside drinks and a more social resort atmosphere. A natural stop for an afternoon cocktail or a relaxed drink before dinner.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Daytime cocktails</span>
-            <span><b>Location:</b> At the resort</span>
-            <span><b>Timing:</b> Flexible resort downtime</span>
-          </div>
-          <a class="card-link" href="https://www.standardhotels.com/maldives/properties/huruvalhi" target="_blank" rel="noopener">Resort details ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80" alt="Private tropical beach picnic"></div>
-        <div class="card-body">
-          <div class="category">Private experience</div>
-          <h4>Private beach dinner or island picnic</h4>
-          <p>Ask the resort about a private beach setup or secluded island picnic. This is one of the more memorable ways to make one of the Maldives evenings feel special.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Special occasion</span>
-            <span><b>Location:</b> Arranged by resort</span>
-            <span><b>Timing:</b> Advance reservation needed</span>
-          </div>
-          <a class="card-link" href="https://www.standardhotels.com/maldives/properties/huruvalhi/faqs" target="_blank" rel="noopener">Ask the resort ↗</a>
-        </div>
-      </article>
-
+    <div class="weight-card">
+      <h3>Carry-On</h3>
+      <p>Maximum allowance: 15 lb</p>
+      <div class="weight-input"><input type="number" min="0" max="100" step=".1" id="carryWeight" placeholder="0"><span>lb packed</span></div>
+      <div class="weight-status" id="carryStatus">Target: 12–13 lb to leave room.</div>
     </div>
   </div>
 
-  <!-- BANGKOK JAN 26 -->
-  <div class="gap-section" data-destination="Bangkok">
-    <div class="gap-heading">
-      <h3>Bangkok — January 26 evening</h3>
-      <p>Tuesday · After the private jungle cycling tour</p>
-      <div class="gap-time">After the cycling tour returns — exact finish time not yet confirmed</div>
+  <div class="pack-progress">
+    <div class="progress-top"><strong>Overall packing progress</strong><span id="progressText">0 of 0 packed</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="pack-tabs">
+    <button class="active" data-pack="greg">Greg</button>
+    <button data-pack="mackenzie">Mackenzie</button>
+    <button data-pack="shared">Shared Items</button>
+    <button data-pack="activities">Activity Gear</button>
+    <button data-pack="carryon">Carry-On</button>
+    <button data-pack="reminders">Final Reminders</button>
+  </div>
+
+  <div id="greg" class="pack-panel active">
+    <div class="pack-category">
+      <h3>Clothing</h3><div class="pack-list">
+        <label class="pack-item"><input type="checkbox"><span>7–8 casual daytime shirts</span></label>
+        <label class="pack-item"><input type="checkbox"><span>3–4 dinner / going-out shirts</span></label>
+        <label class="pack-item"><input type="checkbox"><span>4–5 pairs of shorts</span></label>
+        <label class="pack-item"><input type="checkbox"><span>1–2 pairs of lightweight pants</span></label>
+        <label class="pack-item"><input type="checkbox"><span>1 lightweight long-sleeve shirt</span></label>
+        <label class="pack-item"><input type="checkbox"><span>2 swim trunks</span></label>
+        <label class="pack-item"><input type="checkbox"><span>10–12 pairs of underwear</span></label>
+        <label class="pack-item"><input type="checkbox"><span>8–10 pairs of socks</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Sleepwear</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Lightweight workout / activewear</span></label>
+        <label class="pack-item"><input type="checkbox"><span>One nicer outfit for special dinners</span></label>
+      </div>
     </div>
-    <p class="note">Breakfast and lunch are included on the cycling tour. These suggestions are for the evening after returning to the hotel. Keep the plan flexible until the tour's return time is known.</p>
-    <div class="cards">
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://d2e5ushqwiltxm.cloudfront.net/wp-content/uploads/sites/247/2021/01/08030538/Rainforest-1-700x700.jpg" alt="Rainforest Rooftop Bar Bangkok"></div>
-        <div class="card-body">
-          <div class="category">Rooftop bar</div>
-          <h4>Rainforest Rooftop Bar</h4>
-          <p>A rooftop garden atmosphere with greenery, cocktails and city views. Conveniently close to the hotel, making it a low-effort first-night-out option after the cycling tour.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Drinks and relaxed evening</span>
-            <span><b>Travel:</b> Short walk from hotel</span>
-            <span><b>Address:</b> Mövenpick Sukhumvit 15</span>
-          </div>
-          <a class="card-link" href="https://www.movenpickbangkoksukhumvit15.com/restaurants-bars/rainforest-rooftop-bar/" target="_blank" rel="noopener">Bar details ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://cdn.myfunnow.com/imgs/product/album/IMG_3849-Edit%281%29_724e0d.jpg" alt="The Mini Bar Bangkok"></div>
-        <div class="card-body">
-          <div class="category">Cocktail bar · Speakeasy feel</div>
-          <h4>The Mini Bar</h4>
-          <p>A small, intimate cocktail bar with a more hidden-bar feel. Good for a couple of well-made drinks rather than a full night out.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Cocktails</span>
-            <span><b>Travel:</b> Short walk from hotel</span>
-            <span><b>Address:</b> Samala Hotel, Sukhumvit 15</span>
-          </div>
-          <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=The+Mini+Bar+Samala+Hotel+Bangkok" target="_blank" rel="noopener">Find location ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://bangkokvenues.com/images/venues/abandoned-mansion-2.webp" alt="Abandoned Mansion Bangkok cocktail bar"></div>
-        <div class="card-body">
-          <div class="category">Cocktail bar · Live music</div>
-          <h4>Abandoned Mansion</h4>
-          <p>A theatrical Prohibition-era-inspired bar with a 1930s gangster theme, cocktails and live music. One of the more distinctive date-night bars in the area.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Unique atmosphere and music</span>
-            <span><b>Travel:</b> Short walk / quick ride</span>
-            <span><b>Timing:</b> Evening; can get lively</span>
-          </div>
-          <a class="card-link" href="https://www.timeout.com/bangkok/bars/abandoned-mansion" target="_blank" rel="noopener">Venue details ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://www.peninsula.com/-/media/images/the-peninsula-hotels/pencities/bangkok/2018/03-bangkok-above-eleven.jpg?hash=291738C829A6EA12F3E858BE34DCDF4A&mw=1520" alt="Above Eleven Bangkok rooftop restaurant"></div>
-        <div class="card-body">
-          <div class="category">Rooftop restaurant and bar</div>
-          <h4>Above Eleven</h4>
-          <p>High-rise rooftop with Bangkok skyline views, Japanese-Peruvian Nikkei food, cocktails and a more energetic atmosphere as the evening progresses.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Dinner and skyline drinks</span>
-            <span><b>Travel:</b> Short taxi ride</span>
-            <span><b>Dress:</b> Smart casual; avoid flip-flops</span>
-          </div>
-          <a class="card-link" href="https://aboveeleven.com/" target="_blank" rel="noopener">Restaurant details ↗</a>
-        </div>
-      </article>
-
+    <div class="pack-category">
+      <h3>Shoes & Accessories</h3><div class="pack-list">
+        <label class="pack-item"><input type="checkbox"><span>Comfortable walking sneakers</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Water-friendly sandals</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Flip-flops / pool sandals</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Sunglasses</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Hat / cap</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Watch</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Belt</span></label>
+      </div>
     </div>
   </div>
 
-  <!-- BANGKOK JAN 27 -->
-  <div class="gap-section" data-destination="Bangkok">
-    <div class="gap-heading">
-      <h3>Bangkok — January 27 daytime</h3>
-      <p>Wednesday · Before the private Night Food & Tuk Tuk Adventure</p>
-      <div class="gap-time">Morning through 5:30 PM pickup · Tour pickup is confirmed at 5:30 PM</div>
+  <div id="mackenzie" class="pack-panel">
+    <div class="pack-category">
+      <h3>Clothing</h3><div class="pack-list">
+        <label class="pack-item"><input type="checkbox"><span>7–8 casual daytime outfits</span></label>
+        <label class="pack-item"><input type="checkbox"><span>3–4 dinner / going-out outfits</span></label>
+        <label class="pack-item"><input type="checkbox"><span>2–3 dresses / nicer evening looks</span></label>
+        <label class="pack-item"><input type="checkbox"><span>4–5 pairs of shorts / skirts</span></label>
+        <label class="pack-item"><input type="checkbox"><span>2–3 swimsuits</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Cover-up / beach outfit</span></label>
+        <label class="pack-item"><input type="checkbox"><span>10–12 pairs of underwear</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Bras and sports bras</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Sleepwear</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Activewear for excursions</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Lightweight layer for air-conditioned spaces</span></label>
+      </div>
     </div>
-    <p class="note">The evening food tour already includes dinner. Plan a sightseeing stop or a good lunch rather than committing to another large dinner. Allow travel time back to the hotel before the 5:30 PM pickup.</p>
-    <div class="cards">
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://www.royalgrandpalace.th/stocks/gallery/d590x825/vt/lk/fyplvtlkf6/Set1_01.jpg" alt="Bangkok Grand Palace"></div>
-        <div class="card-body">
-          <div class="category">Sightseeing · Landmark</div>
-          <h4>The Grand Palace</h4>
-          <p>Bangkok's most famous royal complex, with ornate buildings, golden details and elaborate temple architecture. Dress modestly and allow time for security and crowds.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Iconic Bangkok photos</span>
-            <span><b>Travel:</b> Allow 30–45 min each way</span>
-            <span><b>Time needed:</b> 1.5–2.5 hours</span>
-          </div>
-          <a class="card-link" href="https://www.royalgrandpalace.th/en/home" target="_blank" rel="noopener">Official visitor information ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Wat_Pho_Temple_Bangkok.jpg" alt="Wat Pho temple in Bangkok"></div>
-        <div class="card-body">
-          <div class="category">Temple · Culture</div>
-          <h4>Wat Pho</h4>
-          <p>Home of the enormous Reclining Buddha and beautiful traditional temple grounds. It pairs naturally with the Grand Palace because the sites are close together.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Temple architecture</span>
-            <span><b>Travel:</b> Near the Grand Palace</span>
-            <span><b>Time needed:</b> 1–1.5 hours</span>
-          </div>
-          <a class="card-link" href="https://www.watpho.com/en" target="_blank" rel="noopener">Official website ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://airial.travel/_next/image?q=70&url=https%3A%2F%2Fmedia-cdn.tripadvisor.com%2Fmedia%2Fphoto-w%2F23%2F6f%2F1d%2F9d%2Fbefore-sunset.jpg&w=3840" alt="Supanniga Eating Room Tha Tien riverside dining"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Riverside Thai</div>
-          <h4>Supanniga Eating Room — Tha Tien</h4>
-          <p>Modern Thai cooking in a riverside setting with a view toward Wat Arun. A particularly good lunch choice if visiting Wat Pho or the Grand Palace.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Thai lunch and river views</span>
-            <span><b>Travel:</b> Near Wat Pho</span>
-            <span><b>Timing:</b> Lunch; reserve if possible</span>
-          </div>
-          <a class="card-link" href="https://www.supannigaeatingroom.com/" target="_blank" rel="noopener">Restaurant details ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://media.timeout.com/images/105888171/1024/576/image.jpg" alt="JHOL Coastal Indian Cuisine Bangkok"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Michelin Guide</div>
-          <h4>JHOL Coastal Indian Cuisine</h4>
-          <p>Creative coastal Indian dishes with seafood, regional flavors and a more contemporary presentation. A good option for a memorable lunch closer to Sukhumvit.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Food-focused lunch</span>
-            <span><b>Travel:</b> Short ride from hotel</span>
-            <span><b>Timing:</b> Lunch service available</span>
-          </div>
-          <a class="card-link" href="https://www.jholrestaurant.com/" target="_blank" rel="noopener">Restaurant website ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Aesops Greek restaurant dining room representative image"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Social dining</div>
-          <h4>Aesop's Bangkok</h4>
-          <p>A lively Greek restaurant known for its social atmosphere, big shared plates and theatrical plate-smashing moments. Better as a fun dinner on another evening than before the included food tour.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Group-style dining and energy</span>
-            <span><b>Travel:</b> Short taxi ride</span>
-            <span><b>Photo:</b> Representative restaurant image</span>
-          </div>
-          <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Aesops+Bangkok+Restaurant" target="_blank" rel="noopener">Find restaurant ↗</a>
-        </div>
-      </article>
-
+    <div class="pack-category">
+      <h3>Shoes & Accessories</h3><div class="pack-list">
+        <label class="pack-item"><input type="checkbox"><span>Comfortable walking sneakers</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Water-friendly sandals</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Dressier sandals / evening shoes</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Flip-flops / pool sandals</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Sunglasses</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Hat / sun protection</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Jewelry and accessories</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Hair accessories</span></label>
+      </div>
     </div>
   </div>
 
-  <!-- CHIANG MAI JAN 28 -->
-  <div class="gap-section" data-destination="Chiang Mai">
-    <div class="gap-heading">
-      <h3>Chiang Mai — January 28 arrival afternoon</h3>
-      <p>Thursday · Bangkok flight and Cheeva Spa</p>
-      <div class="gap-time">11:20 AM arrival → 3:00 PM spa start · Approximately 3 hours 40 minutes, including airport transfer and check-in</div>
+  <div id="shared" class="pack-panel">
+    <div class="pack-category">
+      <h3>Beach & Sun</h3><div class="pack-list">
+        <label class="pack-item"><input type="checkbox"><span>Reef-safe sunscreen</span></label>
+        <label class="pack-item"><input type="checkbox"><span>After-sun lotion / aloe</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Insect repellent</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Waterproof phone pouch</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Small beach bag</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Reusable water bottles</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Quick-dry towels if desired (check hotel provision)</span></label>
+      </div>
     </div>
-    <p class="note">This is a short arrival window. Do not plan a long excursion. The priority is getting to Aksara Heritage, checking in and arriving at Cheeva Spa on time.</p>
-    <div class="cards">
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/5261b544e4b0696c7209e994/1482776331076-CMRY22LCBAA7SO1B2B7O/image-asset.jpeg" alt="GRAPH Cafe Chiang Mai specialty coffee"></div>
-        <div class="card-body">
-          <div class="category">Coffee · Quick stop</div>
-          <h4>GRAPH Cafe</h4>
-          <p>A small specialty coffee spot known for inventive drinks and visually interesting coffee creations. A good short stop if you have time after checking in.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Coffee and a quick break</span>
-            <span><b>Travel:</b> Old City; check walking route</span>
-            <span><b>Time needed:</b> 20–40 minutes</span>
-          </div>
-          <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=GRAPH+Cafe+Chiang+Mai+Old+City" target="_blank" rel="noopener">Find location ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=900&q=80" alt="Thai courtyard restaurant representative image"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Hotel dining</div>
-          <h4>Aksara Lanna Cuisine</h4>
-          <p>The restaurant at your hotel, serving Thai and Lanna-inspired dishes. Convenient for a light lunch without adding another transfer before the spa.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Convenient lunch</span>
-            <span><b>Travel:</b> At Aksara Heritage</span>
-            <span><b>Time needed:</b> 45–60 minutes</span>
-          </div>
-          <a class="card-link" href="https://www.aksaraheritage.com/" target="_blank" rel="noopener">Hotel details ↗</a>
-        </div>
-      </article>
-
+    <div class="pack-category">
+      <h3>Toiletries & Personal Care</h3><div class="pack-list">
+        <label class="pack-item"><input type="checkbox"><span>Toothbrushes and toothpaste</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Deodorant</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Shampoo / conditioner if bringing own</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Face wash and moisturizer</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Hairbrush / comb</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Hair styling products / tools</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Razor and shaving supplies</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Makeup and remover</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Contact lenses / glasses and supplies, if needed</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Basic first-aid supplies and blister care</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Personal medications</span></label>
+      </div>
     </div>
-  </div>
-
-  <!-- CHIANG MAI JAN 28 EVENING -->
-  <div class="gap-section" data-destination="Chiang Mai">
-    <div class="gap-heading">
-      <h3>Chiang Mai — January 28 evening</h3>
-      <p>Thursday · After Cheeva Spa</p>
-      <div class="gap-time">Spa ends at 5:30 PM → open evening</div>
-    </div>
-    <p class="note">After the spa, this is a good night for a proper Northern Thai dinner and a relaxed walk around the Old City. These options are all suitable for an evening rather than another activity-heavy day.</p>
-    <div class="cards">
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://tluxe-aws.hmgcdn.com/public/article/2017/atl_20180427152604_812.jpg" alt="The House by Ginger Chiang Mai restaurant"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Date night</div>
-          <h4>The House by Ginger</h4>
-          <p>A stylish restaurant in a historic house, with Thai dishes, a cocktail lounge and a lovely terrace. One of the strongest choices for a special dinner in the Old City.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Dinner and cocktails</span>
-            <span><b>Travel:</b> Old City; short ride or walk</span>
-            <span><b>Style:</b> Smart casual</span>
-          </div>
-          <a class="card-link" href="https://www.thehousebygingercm.com/" target="_blank" rel="noopener">Restaurant website ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://vietnamdecouverte.com/pic/blog/images/HF-Kiti-Panit-2048x1000-1%20%281%29.jpg" alt="Kiti Panit historic teak mansion Chiang Mai"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Northern Thai</div>
-          <h4>Kiti Panit</h4>
-          <p>A beautifully restored historic teak mansion serving Northern Thai and Lanna dishes. The setting itself is a major part of the experience.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Traditional Thai date night</span>
-            <span><b>Travel:</b> Old City / Tha Phae area</span>
-            <span><b>Tip:</b> Reserve ahead</span>
-          </div>
-          <a class="card-link" href="https://www.kitipanit.com/" target="_blank" rel="noopener">Restaurant website ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format%3Dwebp%2Cw%3D1200/QwRY54Li1HMwD7oNfocZkGMEu2TNdBINyewqrggBUG" alt="North Gate Jazz Co-Op live music Chiang Mai"></div>
-        <div class="card-body">
-          <div class="category">Live music · Bar</div>
-          <h4>North Gate Jazz Co-Op</h4>
-          <p>A well-known live jazz spot with a lively, informal atmosphere. A fun way to experience Chiang Mai nightlife after dinner.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Live music and drinks</span>
-            <span><b>Travel:</b> Old City; short ride or walk</span>
-            <span><b>Timing:</b> Evening; can get crowded</span>
-          </div>
-          <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=North+Gate+Jazz+Co+Op+Chiang+Mai" target="_blank" rel="noopener">Find location ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Elegant courtyard restaurant representative image"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Refined dining</div>
-          <h4>Rachamankha Restaurant</h4>
-          <p>A more intimate courtyard dining experience, with Northern Thai, Burmese and Shan influences. A good alternative if you want a quieter, romantic dinner.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Quiet special dinner</span>
-            <span><b>Travel:</b> Old City</span>
-            <span><b>Photo:</b> Representative dining image</span>
-          </div>
-          <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Rachamankha+Restaurant+Chiang+Mai" target="_blank" rel="noopener">Find location ↗</a>
-        </div>
-      </article>
-
+    <div class="pack-category">
+      <h3>Electronics & Travel</h3><div class="pack-list">
+        <label class="pack-item"><input type="checkbox"><span>Universal travel adapter</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Phone chargers</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Portable power bank</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Camera / GoPro and accessories</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Charging cables</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Headphones / earbuds</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Small day backpack</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Dirty laundry bag</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Packing cubes</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Travel documents folder</span></label>
+      </div>
     </div>
   </div>
 
-  <!-- CHIANG MAI JAN 29 -->
-  <div class="gap-section" data-destination="Chiang Mai">
-    <div class="gap-heading">
-      <h3>Chiang Mai — January 29 evening</h3>
-      <p>Friday · After elephant sanctuary and hill tribe excursion</p>
-      <div class="gap-time">Estimated return 5:00–7:00 PM → evening</div>
+  <div id="activities" class="pack-panel">
+    <div class="pack-category">
+      <h3>Bangkok — Jungle Cycling</h3><div class="pack-list">
+        <label class="pack-item"><input type="checkbox"><span>Comfortable breathable cycling clothes</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Closed-toe sneakers</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Sunglasses</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Sunscreen and insect repellent</span></label>
+      </div>
     </div>
-    <p class="note">Your return time depends on the excursion. Keep dinner flexible and avoid anything that requires a strict early reservation unless the tour operator confirms an earlier return.</p>
-    <div class="cards">
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://tluxe-aws.hmgcdn.com/public/article/2017/atl_20180427152604_812.jpg" alt="The House by Ginger Chiang Mai"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Thai</div>
-          <h4>The House by Ginger</h4>
-          <p>Return to the elegant historic-house setting for Thai food and cocktails. A good all-around choice after a long excursion day.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Dinner and cocktails</span>
-            <span><b>Travel:</b> Old City</span>
-            <span><b>Timing:</b> Book a later table if needed</span>
-          </div>
-          <a class="card-link" href="https://www.thehousebygingercm.com/" target="_blank" rel="noopener">Restaurant website ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://vietnamdecouverte.com/pic/blog/images/HF-Kiti-Panit-2048x1000-1%20%281%29.jpg" alt="Kiti Panit Chiang Mai"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Lanna cuisine</div>
-          <h4>Kiti Panit</h4>
-          <p>Historic mansion setting and Northern Thai food. Ideal if you want a distinctly Chiang Mai dining experience rather than generic international fare.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Local cuisine and atmosphere</span>
-            <span><b>Travel:</b> Old City / Tha Phae</span>
-            <span><b>Timing:</b> Confirm table availability</span>
-          </div>
-          <a class="card-link" href="https://www.kitipanit.com/" target="_blank" rel="noopener">Restaurant website ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format%3Dwebp%2Cw%3D1200/QwRY54Li1HMwD7oNfocZkGMEu2TNdBINyewqrggBUG" alt="North Gate Jazz Co-Op"></div>
-        <div class="card-body">
-          <div class="category">Live music · Nightlife</div>
-          <h4>North Gate Jazz Co-Op</h4>
-          <p>If you still have energy after the day trip, this is a lively option for live jazz and a drink. It is informal and generally more about the music than a polished cocktail experience.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Music and nightlife</span>
-            <span><b>Travel:</b> Old City</span>
-            <span><b>Timing:</b> Later evening</span>
-          </div>
-          <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=North+Gate+Jazz+Co+Op+Chiang+Mai" target="_blank" rel="noopener">Find location ↗</a>
-        </div>
-      </article>
-
+    <div class="pack-category">
+      <h3>Chiang Mai — Elephant Sanctuary, ATV & Zipline</h3><div class="pack-list">
+        <label class="pack-item"><input type="checkbox"><span>Lightweight clothes that can get dirty</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Closed-toe shoes for ATV / zipline</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Extra change of clothes</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Small day bag</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Insect repellent</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Waterproof phone pouch</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Hair ties / secure accessories</span></label>
+      </div>
+    </div>
+    <div class="pack-category">
+      <h3>Chiang Mai — Sticky Waterfall & Temples</h3><div class="pack-list">
+        <label class="pack-item"><input type="checkbox"><span>Water-friendly clothes / swimwear</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Water shoes or shoes suitable for wet surfaces</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Lightweight modest clothing for temples</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Clothing covering shoulders and knees for temple visits</span></label>
+      </div>
+    </div>
+    <div class="pack-category">
+      <h3>Krabi — Kayaking, Islands & Hiking</h3><div class="pack-list">
+        <label class="pack-item"><input type="checkbox"><span>Swimwear</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Quick-dry shirt / rash guard</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Water shoes</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Waterproof phone pouch / dry bag</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Hat and sunglasses</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Hiking sneakers with good grip</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Hiking socks</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Small hiking backpack</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Reusable water bottle</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Extra sunscreen and insect repellent</span></label>
+      </div>
     </div>
   </div>
 
-  <!-- CHIANG MAI JAN 30 -->
-  <div class="gap-section" data-destination="Chiang Mai">
-    <div class="gap-heading">
-      <h3>Chiang Mai — January 30 afternoon</h3>
-      <p>Saturday · Between ATV adventure and Thai cooking class</p>
-      <div class="gap-time">ATV return around 2:00 PM → cooking class starts at 4:00 PM</div>
+  <div id="carryon" class="pack-panel">
+    <div class="warning">Keep passports, medication, valuables, electronics, and essential items with you. Do not put critical travel documents or medication in checked luggage.</div>
+    <div class="pack-category">
+      <h3>Documents & Essentials</h3><div class="pack-list">
+        <label class="pack-item"><input type="checkbox"><span>Both passports</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Flight confirmations and boarding passes</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Hotel and activity confirmations</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Travel insurance information</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Credit cards and some cash</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Driver's licenses / identification</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Any required entry documents</span></label>
+      </div>
     </div>
-    <p class="note">This is a tight two-hour window, and the cooking class may require travel and check-in. Keep any stop close to the hotel and skip it if the ATV tour runs late.</p>
-    <div class="cards">
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/5261b544e4b0696c7209e994/1482776331076-CMRY22LCBAA7SO1B2B7O/image-asset.jpeg" alt="GRAPH Cafe Chiang Mai"></div>
-        <div class="card-body">
-          <div class="category">Coffee · Quick stop</div>
-          <h4>GRAPH Cafe</h4>
-          <p>A quick specialty coffee or cold drink stop. Ideal if you return to the Old City with enough time to freshen up before the cooking class.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Coffee break</span>
-            <span><b>Time needed:</b> 20–30 minutes</span>
-            <span><b>Travel:</b> Old City</span>
-          </div>
-          <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=GRAPH+Cafe+Chiang+Mai" target="_blank" rel="noopener">Find location ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=900&q=80" alt="Thai restaurant dining representative image"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Hotel</div>
-          <h4>Aksara Lanna Cuisine</h4>
-          <p>If you need a quick meal before class, the hotel restaurant is the most convenient option. Keep it light since the cooking class includes food.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Convenient light meal</span>
-            <span><b>Time needed:</b> 30–45 minutes</span>
-            <span><b>Travel:</b> At your hotel</span>
-          </div>
-          <a class="card-link" href="https://www.aksaraheritage.com/" target="_blank" rel="noopener">Hotel details ↗</a>
-        </div>
-      </article>
-
+    <div class="pack-category">
+      <h3>Comfort & Backup</h3><div class="pack-list">
+        <label class="pack-item"><input type="checkbox"><span>Essential medications</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Phone and charging cable</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Power bank (carry-on only)</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Headphones</span></label>
+        <label class="pack-item"><input type="checkbox"><span>One change of clothes each</span></label>
+        <label class="pack-item"><input type="checkbox"><span>One swimsuit each for arrival in Maldives</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Basic toiletries within airline liquid limits</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Travel snacks</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Eye masks / earplugs</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Valuables and jewelry</span></label>
+      </div>
     </div>
   </div>
 
-  <!-- CHIANG MAI JAN 31 -->
-  <div class="gap-section" data-destination="Chiang Mai">
-    <div class="gap-heading">
-      <h3>Chiang Mai — January 31 evening</h3>
-      <p>Sunday · After zipline and Sticky Waterfall tour</p>
-      <div class="gap-time">Estimated return around 5:00 PM → open evening</div>
+  <div id="reminders" class="pack-panel">
+    <div class="pack-category">
+      <h3>Before Leaving Home</h3><div class="pack-list">
+        <label class="pack-item"><input type="checkbox"><span>Check passport validity and entry requirements for all destinations</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Download airline apps and save flight details offline</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Download hotel and activity confirmations</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Notify banks / check international card settings</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Arrange airport transfers where needed</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Confirm pickup times for excursions</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Confirm restaurant reservations and resort dining nights</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Check baggage allowances for every flight</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Weigh checked bags — target 38–40 lb, maximum 44 lb</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Weigh carry-ons — target 12–13 lb, maximum 15 lb</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Charge phones, camera, and power banks</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Download offline maps and useful travel information</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Arrange a mid-trip laundry stop to reduce how much clothing we need</span></label>
+      </div>
     </div>
-    <p class="note">This is the last evening in Chiang Mai. Choose a good dinner and enjoy the Old City rather than adding another long excursion.</p>
-    <div class="cards">
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://tluxe-aws.hmgcdn.com/public/article/2017/atl_20180427152604_812.jpg" alt="The House by Ginger"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Date night</div>
-          <h4>The House by Ginger</h4>
-          <p>One of the best choices for a stylish final dinner in Chiang Mai, with a beautiful historic setting and a mix of Thai food and cocktails.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Final-night dinner</span>
-            <span><b>Travel:</b> Old City</span>
-            <span><b>Tip:</b> Reserve ahead</span>
-          </div>
-          <a class="card-link" href="https://www.thehousebygingercm.com/" target="_blank" rel="noopener">Restaurant website ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://vietnamdecouverte.com/pic/blog/images/HF-Kiti-Panit-2048x1000-1%20%281%29.jpg" alt="Kiti Panit Chiang Mai historic building"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Northern Thai</div>
-          <h4>Kiti Panit</h4>
-          <p>Historic architecture, Northern Thai dishes and a memorable setting. A great choice if you have not already visited.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Traditional Thai dinner</span>
-            <span><b>Travel:</b> Old City / Tha Phae</span>
-            <span><b>Tip:</b> Reserve ahead</span>
-          </div>
-          <a class="card-link" href="https://www.kitipanit.com/" target="_blank" rel="noopener">Restaurant website ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format%3Dwebp%2Cw%3D1200/QwRY54Li1HMwD7oNfocZkGMEu2TNdBINyewqrggBUG" alt="North Gate Jazz Co-Op Chiang Mai"></div>
-        <div class="card-body">
-          <div class="category">Live music · Drinks</div>
-          <h4>North Gate Jazz Co-Op</h4>
-          <p>Finish the Chiang Mai stay with a live music stop. The atmosphere is energetic and casual, with performances that make it a fun change from the resort-style evenings ahead.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Music and drinks</span>
-            <span><b>Travel:</b> Old City</span>
-            <span><b>Timing:</b> Evening</span>
-          </div>
-          <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=North+Gate+Jazz+Co+Op+Chiang+Mai" target="_blank" rel="noopener">Find location ↗</a>
-        </div>
-      </article>
-
+    <div class="pack-category">
+      <h3>Before Each Hotel Checkout</h3><div class="pack-list">
+        <label class="pack-item"><input type="checkbox"><span>Check drawers, closets, bathroom, and safe</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Check chargers and outlets</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Collect passports and valuables</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Check flight and transfer time</span></label>
+        <label class="pack-item"><input type="checkbox"><span>Confirm luggage is within weight allowance</span></label>
+      </div>
+    </div>
+    <div class="warning">
+      <strong>Packing strategy:</strong> This is a 14-night trip across warm-weather destinations, but it includes several active excursions. Pack lightweight, quick-dry clothing and plan one mid-trip laundry stop rather than packing a separate outfit for every day. Keep some weight available for souvenirs.
     </div>
   </div>
 
-  <!-- KRABI FEB 1 -->
-  <div class="gap-section" data-destination="Krabi">
-    <div class="gap-heading">
-      <h3>Krabi — February 1 arrival evening</h3>
-      <p>Monday · Flight from Chiang Mai and resort check-in</p>
-      <div class="gap-time">Flight arrives 2:55 PM → transfer and check-in → evening</div>
-    </div>
-    <p class="note">Keep this evening easy. You will have travelled across Thailand and still have several full days in Krabi. Both restaurant suggestions below are at your resort.</p>
-    <div class="cards">
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://www.thai2siam.com/sites/default/files/styles/slideshow-small/public/business_gallery/arundina5.jpg?itok=XfDu0oU0" alt="The Arundina restaurant at The Tubkaak resort"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Resort dining</div>
-          <h4>The Arundina</h4>
-          <p>The resort's beachfront restaurant, with Southern Thai influences and a lovely setting for dinner. A natural first-night choice without leaving the property.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Beachfront Thai dinner</span>
-            <span><b>Travel:</b> At your resort</span>
-            <span><b>Timing:</b> Dinner service</span>
-          </div>
-          <a class="card-link" href="https://www.tubkaakresort.com/" target="_blank" rel="noopener">Resort website ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80" alt="Italian restaurant dining representative image"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Italian</div>
-          <h4>Di Mare Italian Trattoria</h4>
-          <p>The resort's Italian restaurant, with pizza and classic Italian options. A good change of pace if you want something other than Thai food.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Italian dinner</span>
-            <span><b>Travel:</b> At your resort</span>
-            <span><b>Photo:</b> Representative Italian dining image</span>
-          </div>
-          <a class="card-link" href="https://www.tubkaakresort.com/" target="_blank" rel="noopener">Resort website ↗</a>
-        </div>
-      </article>
-
-    </div>
+  <div class="pack-actions">
+    <button class="secondary" id="resetPacking">Reset all packing checkboxes and weights</button>
   </div>
-
-  <!-- KRABI FEB 2 -->
-  <div class="gap-section" data-destination="Krabi">
-    <div class="gap-heading">
-      <h3>Krabi — February 2 evening</h3>
-      <p>Tuesday · After Ao Thalane kayaking</p>
-      <div class="gap-time">Kayaking approximately 10:00 AM–6:00 PM → evening</div>
-    </div>
-    <p class="note">After a full day on the water, dinner close to the resort is the easiest choice. If you want a more lively beach-club atmosphere, The Beach Club is a short drive away.</p>
-    <div class="cards">
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://images.trvl-media.com/lodging/33000000/32550000/32546700/32546675/3096950c.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575" alt="Tubkaek Seafood restaurant on the beach"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Beachfront seafood</div>
-          <h4>Tubkaek Seafood</h4>
-          <p>A casual beachfront restaurant serving seafood and Thai dishes. A good local-feeling alternative to resort dining, with a relaxed beach setting.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Seafood and casual dinner</span>
-            <span><b>Travel:</b> Walk along Tubkaek Beach</span>
-            <span><b>Timing:</b> Check opening hours</span>
-          </div>
-          <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Tubkaek+Seafood+Krabi" target="_blank" rel="noopener">Find location ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://www.thai2siam.com/sites/default/files/styles/slideshow-small/public/business_gallery/arundina5.jpg?itok=XfDu0oU0" alt="The Arundina at The Tubkaak resort"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Resort dining</div>
-          <h4>The Arundina</h4>
-          <p>Stay at the resort for a relaxed beachfront dinner featuring Thai and Southern Thai flavors. Particularly convenient after the kayaking day.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Easy dinner</span>
-            <span><b>Travel:</b> At your resort</span>
-            <span><b>Timing:</b> Evening</span>
-          </div>
-          <a class="card-link" href="https://www.tubkaakresort.com/" target="_blank" rel="noopener">Resort website ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/e0/a6/5f/the-beach-club-krabi.jpg?h=-1&s=1&w=1200" alt="The Beach Club Krabi beachfront venue"></div>
-        <div class="card-body">
-          <div class="category">Beach club · Cocktails</div>
-          <h4>The Beach Club Krabi</h4>
-          <p>A more social beach-club option with poolside lounging, cocktails, music and food. A good pick if you want a livelier atmosphere than the resort.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Sunset drinks and atmosphere</span>
-            <span><b>Travel:</b> Short drive</span>
-            <span><b>Timing:</b> Check evening entertainment</span>
-          </div>
-          <a class="card-link" href="https://www.thebeachkrabi.com/restaurant/" target="_blank" rel="noopener">Venue details ↗</a>
-        </div>
-      </article>
-
-    </div>
-  </div>
-
-  <!-- KRABI FEB 3 -->
-  <div class="gap-section" data-destination="Krabi">
-    <div class="gap-heading">
-      <h3>Krabi — February 3 evening</h3>
-      <p>Wednesday · After Phi Phi Islands tour</p>
-      <div class="gap-time">Pickup approximately 7:30 AM → estimated return 5:00–7:00 PM</div>
-    </div>
-    <p class="note">This is another potentially tiring day, and the return time is not exact. Keep dinner close or choose somewhere with flexible seating.</p>
-    <div class="cards">
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://www.banyantree.com/assets/2023-02/BTTHKB_WK_1122_dining_saffron_HR0001-1.jpg" alt="Saffron restaurant at Banyan Tree Krabi"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Special occasion</div>
-          <h4>Saffron at Banyan Tree Krabi</h4>
-          <p>A refined Thai restaurant in a beautiful resort setting. A good choice for a more elevated dinner if you want to make one of the Krabi evenings special.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Upscale Thai dinner</span>
-            <span><b>Travel:</b> Short drive; confirm access</span>
-            <span><b>Tip:</b> Reserve in advance</span>
-          </div>
-          <a class="card-link" href="https://www.banyantree.com/thailand/krabi/dining" target="_blank" rel="noopener">Restaurant details ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://www.banyantree.com/_next/image?q=75&url=https%3A%2F%2Fwww.banyantree.com%2Fassets%2F2021-10%2FThe-Naga-Kitchen-1_1920-x1080.jpg&w=1200" alt="The Naga Kitchen at Banyan Tree Krabi"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Resort dining</div>
-          <h4>The Naga Kitchen</h4>
-          <p>Another Banyan Tree dining option with a polished resort atmosphere. Consider it for dinner or a special dining setup if available.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Upscale resort dining</span>
-            <span><b>Travel:</b> Short drive; confirm access</span>
-            <span><b>Tip:</b> Check reservations and dress code</span>
-          </div>
-          <a class="card-link" href="https://www.banyantree.com/thailand/krabi/dining" target="_blank" rel="noopener">Dining details ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://images.trvl-media.com/lodging/33000000/32550000/32546700/32546675/3096950c.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575" alt="Tubkaek Seafood beachfront restaurant"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Seafood</div>
-          <h4>Tubkaek Seafood</h4>
-          <p>Keep it simple with a casual beachfront seafood dinner close to the resort. A practical choice if the Phi Phi trip returns late.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Casual local dinner</span>
-            <span><b>Travel:</b> Walk along Tubkaek Beach</span>
-            <span><b>Timing:</b> Check hours before setting out</span>
-          </div>
-          <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Tubkaek+Seafood+Krabi" target="_blank" rel="noopener">Find location ↗</a>
-        </div>
-      </article>
-
-    </div>
-  </div>
-
-  <!-- KRABI FEB 4 -->
-  <div class="gap-section" data-destination="Krabi">
-    <div class="gap-heading">
-      <h3>Krabi — February 4 full day</h3>
-      <p>Thursday · Final full day of the honeymoon</p>
-      <div class="gap-time">Entire day is currently open — choose one main adventure</div>
-    </div>
-    <p class="note"><strong>Important:</strong> Dragon Crest and Hong Islands are alternative full-day plans. Choose one rather than trying to squeeze both into the same day. If you prefer a slower final day, stay around Tubkaek Beach and enjoy the resort.</p>
-    <div class="cards">
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/0d/0b/f1/e8.jpg" alt="Dragon Crest Mountain hike viewpoint"></div>
-        <div class="card-body">
-          <div class="category">Adventure · Hiking</div>
-          <h4>Dragon Crest Mountain</h4>
-          <p>A challenging hike through forest to one of Krabi's most spectacular viewpoints, overlooking limestone mountains and the Andaman coast. Start early to avoid the worst heat.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Big views and adventure</span>
-            <span><b>Time needed:</b> Around 3–5 hours hiking, plus transfers</span>
-            <span><b>Difficulty:</b> Strenuous</span>
-          </div>
-          <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Dragon+Crest+Mountain+Krabi" target="_blank" rel="noopener">Find trail location ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85" alt="Tropical island beach and turquoise sea representative of Hong Islands"></div>
-        <div class="card-body">
-          <div class="category">Boat trip · Island escape</div>
-          <h4>Private Hong Islands boat trip</h4>
-          <p>Arrange a private longtail or speedboat to explore the Hong Islands, turquoise water, beaches and lagoon. A more relaxed and photogenic alternative to the mountain hike.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Beaches, swimming and photos</span>
-            <span><b>Time needed:</b> Full day including transfers</span>
-            <span><b>Tip:</b> Arrange a private boat in advance</span>
-          </div>
-          <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Hong+Islands+Krabi" target="_blank" rel="noopener">Explore Hong Islands ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85" alt="Tropical beach and clear water"></div>
-        <div class="card-body">
-          <div class="category">Beach day · Relaxed alternative</div>
-          <h4>Railay and Phra Nang Beach</h4>
-          <p>Take a boat to the dramatic limestone cliffs and beaches of Railay. Explore the beach, swim and visit Phra Nang Cave Beach. A less strenuous alternative to Dragon Crest.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Beach scenery and exploring</span>
-            <span><b>Time needed:</b> Half to full day</span>
-            <span><b>Travel:</b> Road transfer to boat departure, then longtail</span>
-          </div>
-          <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Railay+Beach+Krabi" target="_blank" rel="noopener">Explore Railay ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/e0/a6/5f/the-beach-club-krabi.jpg?h=-1&s=1&w=1200" alt="The Beach Club Krabi"></div>
-        <div class="card-body">
-          <div class="category">Beach club · Relaxed day</div>
-          <h4>The Beach Club Krabi</h4>
-          <p>If you decide not to do another major excursion, spend the day at a beach club with poolside lounging, food, cocktails and a sunset atmosphere.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Relaxation and cocktails</span>
-            <span><b>Time needed:</b> Flexible half or full day</span>
-            <span><b>Travel:</b> Short drive</span>
-          </div>
-          <a class="card-link" href="https://www.thebeachkrabi.com/restaurant/" target="_blank" rel="noopener">Venue details ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://www.banyantree.com/assets/2023-02/BTTHKB_WK_1122_dining_saffron_HR0001-1.jpg" alt="Saffron at Banyan Tree Krabi"></div>
-        <div class="card-body">
-          <div class="category">Dinner · Special occasion</div>
-          <h4>Saffron at Banyan Tree</h4>
-          <p>Make the last full evening special with an upscale Thai dinner. Ask about a sunset table and reserve ahead. Confirm restaurant access for non-guests.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Final honeymoon dinner</span>
-            <span><b>Travel:</b> Short drive; confirm access</span>
-            <span><b>Tip:</b> Advance reservation recommended</span>
-          </div>
-          <a class="card-link" href="https://www.banyantree.com/thailand/krabi/dining" target="_blank" rel="noopener">Restaurant details ↗</a>
-        </div>
-      </article>
-
-    </div>
-  </div>
-
-  <!-- KRABI FEB 5 -->
-  <div class="gap-section" data-destination="Krabi">
-    <div class="gap-heading">
-      <h3>Krabi — February 5 departure day</h3>
-      <p>Friday · Checkout and flight home</p>
-      <div class="gap-time">Checkout at 12:00 PM → flight at 5:20 PM</div>
-    </div>
-    <p class="note">The airport pickup time has not been supplied. Avoid booking an excursion or going far from the resort. Confirm transfer timing with the hotel before making lunch plans.</p>
-    <div class="cards">
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://www.thai2siam.com/sites/default/files/styles/slideshow-small/public/business_gallery/arundina5.jpg?itok=XfDu0oU0" alt="The Arundina beachfront restaurant"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Easy lunch</div>
-          <h4>The Arundina</h4>
-          <p>Enjoy a final meal at the resort before heading to the airport. This is the simplest option because there is no additional travel involved.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Relaxed final lunch</span>
-            <span><b>Travel:</b> At your resort</span>
-            <span><b>Timing:</b> Coordinate with airport transfer</span>
-          </div>
-          <a class="card-link" href="https://www.tubkaakresort.com/" target="_blank" rel="noopener">Resort website ↗</a>
-        </div>
-      </article>
-
-      <article class="idea-card">
-        <div class="photo"><img loading="lazy" src="https://images.trvl-media.com/lodging/33000000/32550000/32546700/32546675/3096950c.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575" alt="Tubkaek Seafood restaurant"></div>
-        <div class="card-body">
-          <div class="category">Restaurant · Casual lunch</div>
-          <h4>Tubkaek Seafood</h4>
-          <p>A nearby casual seafood option if there is enough time and your luggage and transport arrangements allow it. Stay close to the resort and confirm the timing first.</p>
-          <div class="card-meta">
-            <span><b>Best for:</b> Local seafood</span>
-            <span><b>Travel:</b> Tubkaek Beach</span>
-            <span><b>Timing:</b> Only if transfer allows</span>
-          </div>
-          <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Tubkaek+Seafood+Krabi" target="_blank" rel="noopener">Find location ↗</a>
-        </div>
-      </article>
-
-    </div>
-  </div>
-
 </section>
 
 </main>
 
-<footer class="footer">
-  Our Honeymoon · January 22 – February 5, 2027
-</footer>
+<footer>Our Honeymoon · January–February 2027</footer>
 
 <script>
-const navButtons = document.querySelectorAll(".nav button");
-const pages = document.querySelectorAll(".page");
+const navButtons = document.querySelectorAll('nav button');
+const pages = document.querySelectorAll('.page');
 
 navButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    navButtons.forEach(item => item.classList.remove("active"));
-    pages.forEach(page => page.classList.remove("active"));
-
-    button.classList.add("active");
-    document.getElementById(button.dataset.page).classList.add("active");
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  button.addEventListener('click', () => {
+    navButtons.forEach(b => b.classList.remove('active'));
+    pages.forEach(p => p.classList.remove('active'));
+    button.classList.add('active');
+    document.getElementById(button.dataset.page).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
   });
 });
 
-const filterButtons = document.querySelectorAll(".filter-bar button");
-const gapSections = document.querySelectorAll(".gap-section");
-
-filterButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    filterButtons.forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-
+document.querySelectorAll('.filter-row button').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.filter-row button').forEach(b => b.classList.remove('active'));
+    button.classList.add('active');
     const filter = button.dataset.filter;
-
-    gapSections.forEach(section => {
-      const matches = filter === "all" ||
-        section.dataset.destination === filter;
-
-      section.hidden = !matches;
+    document.querySelectorAll('.idea-destination').forEach(section => {
+      section.style.display = filter === 'all' || section.dataset.destination === filter ? '' : 'none';
     });
   });
 });
 
-document.querySelectorAll(".photo img").forEach(img => {
-  img.addEventListener("error", () => {
-    img.parentElement.classList.add("no-photo");
-    img.style.display = "none";
+document.querySelectorAll('.pack-tabs button').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.pack-tabs button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.pack-panel').forEach(p => p.classList.remove('active'));
+    button.classList.add('active');
+    document.getElementById(button.dataset.pack).classList.add('active');
   });
 });
-</script>
 
+/* Persistent packing data */
+const STORAGE_KEY = 'honeymoon-packing-2027-v1';
+const checkboxes = [...document.querySelectorAll('.pack-item input[type="checkbox"]')];
+const checkedWeight = document.getElementById('checkedWeight');
+const carryWeight = document.getElementById('carryWeight');
+
+function updatePackingProgress() {
+  const total = checkboxes.length;
+  const done = checkboxes.filter(c => c.checked).length;
+  document.getElementById('progressText').textContent = `${done} of ${total} packed`;
+  document.getElementById('progressFill').style.width = `${total ? done/total*100 : 0}%`;
+
+  checkboxes.forEach(c => {
+    c.closest('.pack-item').classList.toggle('checked', c.checked);
+  });
+}
+
+function updateWeightStatus(input, limit, target, elementId) {
+  const value = parseFloat(input.value);
+  const status = document.getElementById(elementId);
+  if (input.value === '' || !Number.isFinite(value)) {
+    status.textContent = `Target: ${target} lb to leave room.`;
+  } else if (value > limit) {
+    status.textContent = `Over the ${limit} lb limit by ${(value-limit).toFixed(1)} lb.`;
+  } else if (value >= limit - 2) {
+    status.textContent = `Close to the ${limit} lb limit — only ${(limit-value).toFixed(1)} lb spare.`;
+  } else {
+    status.textContent = `${(limit-value).toFixed(1)} lb remaining before the ${limit} lb limit.`;
+  }
+}
+
+function savePacking() {
+  const data = {
+    checks: checkboxes.map(c => c.checked),
+    checkedWeight: checkedWeight.value,
+    carryWeight: carryWeight.value
+  };
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch(e) {}
+  updatePackingProgress();
+  updateWeightStatus(checkedWeight,44,'38–40','checkedStatus');
+  updateWeightStatus(carryWeight,15,'12–13','carryStatus');
+}
+
+function loadPacking() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (saved) {
+      checkboxes.forEach((c,i) => c.checked = !!saved.checks?.[i]);
+      checkedWeight.value = saved.checkedWeight ?? '';
+      carryWeight.value = saved.carryWeight ?? '';
+    }
+  } catch(e) {}
+  savePacking();
+}
+
+checkboxes.forEach(c => c.addEventListener('change', savePacking));
+checkedWeight.addEventListener('input', savePacking);
+carryWeight.addEventListener('input', savePacking);
+
+document.getElementById('resetPacking').addEventListener('click', () => {
+  if (!confirm('Reset every packing checkbox and both bag weights? This cannot be undone.')) return;
+  checkboxes.forEach(c => c.checked = false);
+  checkedWeight.value = '';
+  carryWeight.value = '';
+  savePacking();
+});
+
+loadPacking();
+</script>
 </body>
 </html>
